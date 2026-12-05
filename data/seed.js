@@ -134,7 +134,8 @@ export const PROGRAM = {
     ],
     "cue": "Raise to shoulder height without shrugging.",
     "why": "Three sets kept intentionally. You enjoy this exercise and it serves your side delts.",
-    "groups": "shoulders"
+    "groups": "shoulders",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
    },
    {
     "id": "v-pushdown",
@@ -224,7 +225,8 @@ export const PROGRAM = {
     ],
     "cue": "Stand tall. Exhale on each curl; avoid holding breath.",
     "why": "Optional second weekly biceps stimulus only when recovered from pull.",
-    "groups": "biceps"
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
    }
   ]
  },
@@ -397,6 +399,7 @@ export const PROGRAM = {
     "cue": "Keep upper arms behind torso; resist swinging.",
     "why": "Trial introduced to compare arm positions; not yet a confirmed personal baseline.",
     "groups": "biceps",
+    "breathCue": "Exhale on every rep, never hold your breath · sit upright 10 s before standing up",
     "provisional": true
    },
    {
@@ -425,6 +428,7 @@ export const PROGRAM = {
     "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
     "why": "Trial introduced; start conservative.",
     "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true
    },
    {
@@ -714,7 +718,8 @@ export const PROGRAM = {
     ],
     "cue": "Stand tall, exhale each curl.",
     "why": "Keep this low volume after a previous pull day.",
-    "groups": "biceps"
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
    },
    {
     "id": "lateral-cable",
@@ -741,7 +746,8 @@ export const PROGRAM = {
     ],
     "cue": "Move through shoulders without shrugging.",
     "why": "Extra side delt work only when recovered.",
-    "groups": "shoulders"
+    "groups": "shoulders",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
    },
    {
     "id": "reverse-curl",

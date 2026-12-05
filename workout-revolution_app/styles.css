@@ -223,3 +223,6 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 
 
 .overview-grid>.card:nth-child(2){order:-1}
+
+.extras-card{margin-top:18px}.extras-body{display:grid;gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.extras-block h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}.extras-block ul,.extras-block ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.45;color:#3d4a41}.extras-block .small{margin:0 0 8px}

@@ -136,3 +136,17 @@ test('supplements: defaults, streaks, week dots and safe migration', async () =>
   assert.deepEqual(migrateNutrition({ supplements: [], suppLog: [] }).supplements, []);
   assert.deepEqual(migrateNutrition({ suppLog: [] }).suppLog, {});
 });
+
+test('meal of the day: every tip points at a real recipe with a photo, and it rotates daily', async () => {
+  const { MEAL_TIPS, mealOfTheDay } = await import('../lib/daily.js');
+  const { getRecipe } = await import('../lib/nutrition.js');
+  const fs = await import('node:fs');
+  for (const t of MEAL_TIPS) {
+    assert.ok(getRecipe(t.id), `recipe ${t.id}`);
+    assert.ok(fs.existsSync(new URL(`../assets/food/${t.id}.webp`, import.meta.url)), `photo ${t.id}`);
+    assert.ok(t.fact.length > 20);
+  }
+  assert.equal(mealOfTheDay('2026-12-05').id, mealOfTheDay('2026-12-05').id);
+  assert.notEqual(mealOfTheDay('2026-12-05').id, mealOfTheDay('2026-12-06').id);
+  assert.equal(new Set(Array.from({ length: MEAL_TIPS.length }, (_, i) => mealOfTheDay(`2026-12-${String(i + 1).padStart(2, '0')}`).id)).size, MEAL_TIPS.length);
+});

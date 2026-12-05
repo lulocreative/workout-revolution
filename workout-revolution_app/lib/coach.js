@@ -79,11 +79,14 @@ export function sessionsThisWeek(sessions = [], now = new Date()) {
 // Ramp-up warm-up sets before the first heavy lift of a muscle group: ~50% x10, ~70% x5, ~85% x3 of the first
 // working weight, rounded DOWN to the machine's increment. Warm-ups never count as working sets or progression.
 export const WARMUP_LIFTS = new Set(['incline-db', 'flat-db', 'lat-pd', 'seated-row', 'leg-press']);
-export function warmupSets(workWeight, increment = 2.5) {
-  const w = Number(workWeight), inc = Number(increment) || 2.5;
+// Plate-loaded lifts get fewer, coarser warm-ups so there is less disc swapping.
+export const WARMUP_SCHEMES = { 'leg-press': { steps: [[0.5, 10], [0.75, 5]], round: 20 } };
+export function warmupSets(workWeight, increment = 2.5, id = null) {
+  const w = Number(workWeight), scheme = WARMUP_SCHEMES[id];
+  const inc = scheme?.round || Number(increment) || 2.5;
   if (!Number.isFinite(w) || w <= 0) return [];
   const out = [];
-  for (const [pct, reps] of [[0.5, 10], [0.7, 5], [0.85, 3]]) {
+  for (const [pct, reps] of scheme?.steps || [[0.5, 10], [0.7, 5], [0.85, 3]]) {
     const kg = Math.floor((w * pct) / inc + 1e-9) * inc;
     const weight = Math.round(kg * 100) / 100;
     if (weight > 0 && weight < w && !out.some(s => s.weight === weight)) out.push({ weight, reps });
@@ -95,7 +98,7 @@ export function withWarmups(exercises) {
   const seen = new Set();
   return exercises.map(e => {
     const first = !seen.has(e.groups); seen.add(e.groups);
-    const sets = first && WARMUP_LIFTS.has(e.id) ? warmupSets(e.targetSets?.[0]?.weight ?? e.sets?.[0]?.weight, e.increment) : [];
+    const sets = first && WARMUP_LIFTS.has(e.id) ? warmupSets(e.targetSets?.[0]?.weight ?? e.sets?.[0]?.weight, e.increment, e.id) : [];
     return { ...e, warmups: sets.map(s => ({ ...s, done: false })) };
   });
 }

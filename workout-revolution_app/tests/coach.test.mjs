@@ -79,3 +79,9 @@ test('gym-aware: targets come from the last visit to the same gym, other gyms ar
   assert.deepEqual(gymTargets(rec, null).map(x => x.weight), rec.sets.map(x => x.weight)); // new gym: program loads
   assert.ok(mentionsDizziness('Light weight but dizziness') && mentionsDizziness('bit dizzy') && !mentionsDizziness('It burns'));
 });
+
+test('leg press gets two disc-friendly warm-ups', async () => {
+  const { warmupSets } = await import('../lib/coach.js');
+  assert.deepEqual(warmupSets(220, 10, 'leg-press'), [{ weight: 100, reps: 10 }, { weight: 160, reps: 5 }]);
+  assert.equal(warmupSets(30, 2.5, 'incline-db').length, 3);
+});

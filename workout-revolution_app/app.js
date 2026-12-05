@@ -61,10 +61,8 @@ function renderOverview(){const s=summaryStats(),next=getNextType(),nextPlan=pro
  <h1 class="tc-title">${esc(nextPlan.label)}</h1><p class="tc-sub">${nextPlan.exercises.length} exercises · ${esc(nextPlan.duration)}</p>
  <p class="tc-ex">${nextPlan.exercises.map(e=>esc(e.name)).join(' · ')}</p>
  <button class="btn btn-primary tc-start" data-action="open-start" data-type="${next}">${ico('play')} Start ${esc(nextPlan.label)}</button>
- <div class="wk-strip" aria-label="This week">${week}</div></section>
+ <div class="wk-head"><span>This week</span><b>${s.thisWeek} of ${weekly} sessions done</b></div><div class="wk-strip" aria-label="This week">${week}</div></section>
  <section class="metrics" aria-label="Training statistics">
-  ${metric('THIS WEEK',s.thisWeek,'sessions since Monday','calendar')}
-  ${metric('CORE TARGET',weekly,'sessions per week','activity')}
   ${metric('LAST 12 MONTHS',state.profile.sats.annual107,'SATS aggregate · 20 Nov','chart')}
   ${metric('LAST 30 DAYS',state.profile.sats.last30,'SATS aggregate · 20 Nov','clock')}
  </section>

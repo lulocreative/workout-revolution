@@ -150,3 +150,27 @@ test('meal of the day: every tip points at a real recipe with a photo, and it ro
   assert.notEqual(mealOfTheDay('2026-12-05').id, mealOfTheDay('2026-12-06').id);
   assert.equal(new Set(Array.from({ length: MEAL_TIPS.length }, (_, i) => mealOfTheDay(`2026-12-${String(i + 1).padStart(2, '0')}`).id)).size, MEAL_TIPS.length);
 });
+
+test('rest-day detection follows the log, including moved sessions', async () => {
+  const { restDayInfo } = await import('../lib/daily.js');
+  const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const plan = { 1: 'pull', 2: 'push', 4: 'legs', 6: 'focus' };
+  const base = { plan, weekStartStr: '2026-11-30', dayNames: DAY };
+  const hist = [{ date: '2026-11-30', type: 'pull' }, { date: '2026-12-01', type: 'push' }];
+  // Wednesday: nothing planned, nothing logged -> rest day; Thu/Sat training days remain
+  let r = restDayInfo({ ...base, history: hist, cardio: [], today: '2026-12-02' });
+  assert.equal(r.isRest, true); assert.deepEqual(r.restLeft, ['Today', 'Friday', 'Sunday']); assert.equal(r.nextRestName, 'Friday');
+  // Thursday, legs planned and not done -> training day
+  r = restDayInfo({ ...base, history: hist, cardio: [], today: '2026-12-03' });
+  assert.equal(r.isRest, false);
+  // Legs moved to Friday: Friday is a training day (logged), Saturday still training, Sunday rest
+  const moved = [...hist, { date: '2026-12-04', type: 'legs' }];
+  r = restDayInfo({ ...base, history: moved, cardio: [], today: '2026-12-04' });
+  assert.equal(r.isRest, false); assert.equal(r.trainedToday, true); assert.equal(r.nextRestName, 'Sunday');
+  // Saturday chest+arms planned, not logged -> training day; Sunday is the only rest day left
+  r = restDayInfo({ ...base, history: moved, cardio: [], today: '2026-12-05' });
+  assert.equal(r.isRest, false); assert.deepEqual(r.restLeft, ['Sunday']);
+  // A walk logged today counts, and today stops being "left"
+  r = restDayInfo({ ...base, history: hist, cardio: [{ date: '2026-12-02' }, { date: '2026-11-20' }], today: '2026-12-02' });
+  assert.equal(r.walks, 1); assert.equal(r.walkedToday, true); assert.deepEqual(r.restLeft, ['Friday', 'Sunday']);
+});

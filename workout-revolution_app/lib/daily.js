@@ -26,3 +26,28 @@ export function mealOfTheDay(dateStr, tips = MEAL_TIPS) {
   const n = dayNumber(dateStr);
   return tips[((n % tips.length) + tips.length) % tips.length];
 }
+
+// Rest-day detection from the log. A day is a rest day when nothing is logged that day and either no workout is
+// planned for it or that planned workout was already done on another day this week (moved sessions).
+export const WALK_TARGET = 3;
+export function restDayInfo({ history = [], cardio = [], plan, today, weekStartStr, dayNames }) {
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(Date.parse(`${weekStartStr}T12:00:00Z`) + i * 86400000).toISOString().slice(0, 10);
+    return { date, wd: (i + 1) % 7 };
+  });
+  const doneTypes = new Set(history.filter(x => x.date >= weekStartStr && x.date <= today).map(x => x.type));
+  const logged = (d) => history.some(x => x.date === d);
+  const isRest = (d, wd) => !logged(d) && (!plan[wd] || doneTypes.has(plan[wd]));
+  const t = days.find(d => d.date === today);
+  const walkDates = new Set(cardio.map(c => c.date).filter(d => d >= weekStartStr && d <= today));
+  const walkedToday = walkDates.has(today);
+  const todayRest = !!t && isRest(t.date, t.wd);
+  const left = days.filter(d => d.date >= today && isRest(d.date, d.wd) && !(d.date === today && walkedToday));
+  const nextRest = left.find(d => d.date > today) || null;
+  return {
+    isRest: todayRest, trainedToday: logged(today), walkedToday,
+    walks: walkDates.size, target: WALK_TARGET,
+    restLeft: left.map(d => d.date === today ? 'Today' : dayNames[d.wd]),
+    nextRestName: nextRest ? dayNames[nextRest.wd] : null
+  };
+}

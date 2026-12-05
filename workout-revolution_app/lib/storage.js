@@ -2,7 +2,7 @@ import {HISTORY,INITIAL_MEASUREMENTS,PROFILE} from '../data/seed.js';
 import {nutritionDefaults,migrateNutrition} from './nutrition.js';
 const KEY='workout-revolution-2-v1';
 const clone = x=>JSON.parse(JSON.stringify(x));
-export function freshState(){return {version:1,profile:clone(PROFILE),history:clone(HISTORY),measurements:clone(INITIAL_MEASUREMENTS),photos:[],active:null,lastReadiness:null,programOverrides:{},changeLog:[],videoLinks:{},chat:[],nutrition:nutritionDefaults(),view:'overview',selectedPlan:'pull',selectedMetric:'incline-db|db-bench-30'}}
+export function freshState(){return {version:1,cardio:[],profile:clone(PROFILE),history:clone(HISTORY),measurements:clone(INITIAL_MEASUREMENTS),photos:[],active:null,lastReadiness:null,programOverrides:{},changeLog:[],videoLinks:{},chat:[],nutrition:nutritionDefaults(),view:'overview',selectedPlan:'pull',selectedMetric:'incline-db|db-bench-30'}}
 // Upgrade any saved state or backup (including ones made before the Food module existed) without
 // touching workout history, the active workout, photos or measurements; only missing parts get defaults.
 export function migrateState(v){return {...freshState(),...v,profile:{...PROFILE,...(v.profile||{})},nutrition:migrateNutrition(v.nutrition)}}

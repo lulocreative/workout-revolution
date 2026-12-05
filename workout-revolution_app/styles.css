@@ -229,3 +229,6 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 
 .meal-tip{margin-top:18px;display:grid;gap:12px}.mt-row{display:flex;gap:14px;align-items:center}.mt-img{width:84px;height:84px;border-radius:16px;object-fit:cover;flex:none;background:#eef1ea}.mt-row.noimg{display:block}
 .mt-text h3{margin:0 0 4px;font-size:18px;line-height:1.2}.mt-text p{margin:0}.mt-fact{margin:0;font-size:14.5px;line-height:1.5;color:#3d4a41}.meal-tip .btn{justify-self:start}
+
+.done-tick{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink)}.program-card.is-done .program-number{color:inherit}
+.done-note{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:99px;background:#e3f5c9;color:#2f5a14;font-size:11px;font-weight:800;letter-spacing:.02em}.program-card.is-selected .done-note{background:rgba(204,255,0,.18);color:var(--lime)}

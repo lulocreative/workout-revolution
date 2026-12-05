@@ -245,3 +245,5 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 .trend-sum{display:flex;gap:12px;align-items:baseline;margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef7dc}.trend-sum b{font-size:22px;letter-spacing:-.02em;color:#2f5a14}.trend-sum span{font-size:13.5px;color:#3d4a41;line-height:1.4}.trend-sum.down{background:#fdf0e3}.trend-sum.down b{color:#93560f}.trend-sum.flat{background:#f2f5ee}.trend-sum.flat b{color:#3d4a41}
 .trend-list{list-style:none;margin:14px 0 0;padding:0;display:grid}.trend-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:14px}.trend-list li span{color:#5c6a60}
 .trend-sum b{white-space:nowrap}
+
+.history-sets{display:flex;flex-wrap:wrap;gap:8px}.hist-set{font:inherit;font-size:13.5px;line-height:1.35;text-align:left;padding:9px 12px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#f6f8f1;color:inherit;cursor:pointer}.hist-set:active{background:#e9f0d8}

@@ -212,3 +212,5 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 @media(max-width:720px){.today-card+.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.today-card+.metrics .metric{padding:10px 9px;min-height:0}.today-card+.metrics .metric-number{font-size:24px;margin:4px 0 2px}.today-card+.metrics .metric-top span{font-size:8.5px;letter-spacing:.06em}.today-card+.metrics .metric svg{display:none}.today-card+.metrics .metric-sub{font-size:9.5px;line-height:1.25}}
 
 @media(min-width:900px){.wk-head{grid-column:1/-1}.today-card+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.wk-head{align-items:flex-end}.wk-head span{line-height:1.15}

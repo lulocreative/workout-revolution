@@ -191,3 +191,7 @@ html{-webkit-tap-highlight-color:transparent}
 
 .warm-head{padding:12px 16px 10px;background:#fff8e8;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}.warm-head b{font-size:14px;color:#6f5520}.warm-head span{font-size:12.5px;color:#7a6a45;line-height:1.4}
 button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}button.set-row.warm.now .set-meta{color:#93712b;font-weight:600}button.set-row.warm:not(.now):not(.done){opacity:.7}
+
+.rest-display.over{color:#ff6b5e}#rest-full[data-over="1"] .rf-clock b{color:#ff6b5e}#rest-full[data-over="1"] .rf-prog{stroke:#ff6b5e}#rest-full[data-over="1"] .eyebrow{color:#ff6b5e}
+.rf-over-note{text-align:center;color:#c9b3ae;font-size:14px;max-width:320px;margin:0 auto;line-height:1.45}
+.rf-adjust{flex-wrap:wrap}.rf-adjust button[data-action="phone-timer"]{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}

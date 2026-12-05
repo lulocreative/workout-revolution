@@ -50,6 +50,7 @@ function go(next){if(next==='program')next='train';view=next;persist();render();
 function programFor(type){const base=structuredClone(PROGRAM[type]);if(!base)return null;for(const e of base.exercises){const override=state.programOverrides[keyFor(type,e.id)];if(override){const last=e.sets.at(-1);e.sets=e.sets.slice(0,override);while(e.sets.length<override)e.sets.push({...last});}}return base}
 function activeExercise(){return state.active?.exercises[state.active.currentIndex]}
 function summaryStats(){return{thisWeek:sessionsThisWeek(state.history),last7:sessionsInDays(state.history,7),last28:sessionsInDays(state.history,28),latest:[...state.history].sort((a,b)=>b.date.localeCompare(a.date))[0],total:state.history.length}}
+const weekMsg=n=>{const m=n>=4?['🏆','Well done machine!']:n===3?['💪','Good job.']:n===2?['👍','Not bad, you showed up.']:n===1?['🔥','You can do better.']:['⚡','New week. Make the first one count.'];return `<p class="wk-msg ${n>=4?'top':''}"><span aria-hidden="true">${m[0]}</span> ${m[1]}</p>`};
 function getNextType(){return plannedWorkout(state.history).type}
 const PLAN_DAY=Object.fromEntries(Object.entries(WEEK_PLAN).map(([d,t])=>[t,Number(d)]));
 const dayShort=t=>PLAN_DAY[t]!=null?DAY_NAMES[PLAN_DAY[t]].slice(0,3):'';
@@ -67,7 +68,7 @@ function renderOverview(){const s=summaryStats(),next=getNextType(),nextPlan=pro
  <h1 class="tc-title">${esc(nextPlan.label)}</h1><p class="tc-sub">${nextPlan.exercises.length} exercises · ${esc(nextPlan.duration)}</p>
  <p class="tc-ex">${nextPlan.exercises.map(e=>esc(e.name)).join(' · ')}</p>
  <button class="btn btn-primary tc-start" data-action="open-start" data-type="${next}">${ico('play')} Start ${esc(nextPlan.label)}</button>
- <div class="wk-head"><span>This<br>week</span><b>${s.thisWeek} of ${weekly} sessions done</b></div><div class="wk-strip" aria-label="This week">${week}</div></section>
+ <div class="wk-head"><span>This<br>week</span><b>${s.thisWeek} of ${weekly} sessions done</b></div><div class="wk-strip" aria-label="This week">${week}</div>${weekMsg(s.thisWeek)}</section>
  ${extrasCard(next,pw)}
  ${mealTipCard()}
  <section class="metrics" aria-label="Training statistics">

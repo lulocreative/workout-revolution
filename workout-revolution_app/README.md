@@ -104,3 +104,11 @@ Deploy this static project to any HTTPS static host (for example GitHub Pages, C
 ## Known boundaries / future Codex work
 
 The first version is an actual usable single-user web app, not a published App Store build. It has no SATS auto-import, HealthKit integration, login, sync across devices, live LLM coaching, or push notifications. See `NEXT_STEPS.md` for suggested additions, prioritised by user value.
+
+## Rest clock alerts (added 5 Dec 2026)
+
+- When rest runs out, the clock keeps counting **up in red** (−0:23) so you can see how far over you went. It stops when you tap **Going now** or save the next set. The overtime is saved with that set and shown in History.
+- The alarm is louder and repeats every 15 s while you're over (up to 4 times). Android vibrates; iPhone (iOS 18+) gets a short haptic tap.
+- Settings → **Notification when rest ends** shows a notification if you switched to another app.
+- Settings → **iPhone alarm button** adds a *Phone alarm* button that starts a real iPhone timer through the Shortcuts app. It rings even when the phone is locked. One-time setup: create a shortcut named `WR Rest` with a single **Start Timer** action set to *Shortcut Input* seconds.
+- Web apps can't ring while the phone is locked. The screen is kept awake during workouts, so leave the app open.

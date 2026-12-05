@@ -1,4 +1,4 @@
-const CACHE='workout-revolution-v2.34.8';
+const CACHE='workout-revolution-v2.34.9';
 const FILES=['./','./index.html','./styles.css','./app.js','./data/seed.js','./data/technique.js','./data/nutrition.js','./lib/nutrition.js','./food-view.js','./lib/ai.js','./lib/coach.js','./lib/daily.js','./lib/storage.js','./manifest.webmanifest','./assets/wr-192-5.png','./assets/wr-512-5.png','./assets/wr-touch-5.png','./assets/wr-maskable-5.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});

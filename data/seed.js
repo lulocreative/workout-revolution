@@ -49,21 +49,21 @@ export const PROGRAM = {
     "increment": 2,
     "sets": [
      {
-      "weight": 10,
+      "weight": 11.25,
       "repMin": 12,
       "repMax": 15,
       "rir": 3,
       "rest": 90
      },
      {
-      "weight": 10,
+      "weight": 11.25,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 10,
+      "weight": 11.25,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
@@ -84,14 +84,14 @@ export const PROGRAM = {
     "increment": 2.5,
     "sets": [
      {
-      "weight": 17.5,
+      "weight": 20,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
       "rest": 150
      },
      {
-      "weight": 17.5,
+      "weight": 20,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
@@ -111,21 +111,21 @@ export const PROGRAM = {
     "increment": 0.5,
     "sets": [
      {
-      "weight": 4.5,
+      "weight": 5,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 4.5,
+      "weight": 5,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 4.5,
+      "weight": 5,
       "repMin": 12,
       "repMax": 15,
       "rir": 1,
@@ -142,24 +142,24 @@ export const PROGRAM = {
     "machineId": "v-cable",
     "machine": "High cable · V attachment",
     "unit": "stack total",
-    "increment": 1.25,
+    "increment": 3.5,
     "sets": [
      {
-      "weight": 25,
+      "weight": 24.5,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 28.75,
+      "weight": 28,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 28.75,
+      "weight": 28,
       "repMin": 10,
       "repMax": 12,
       "rir": 1,
@@ -176,17 +176,17 @@ export const PROGRAM = {
     "machineId": "rope-cable",
     "machine": "High cable · rope · facing away",
     "unit": "stack total",
-    "increment": 2,
+    "increment": 1.25,
     "sets": [
      {
-      "weight": 16,
+      "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 16,
+      "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
@@ -208,14 +208,14 @@ export const PROGRAM = {
     "increment": 2.5,
     "sets": [
      {
-      "weight": 40,
+      "weight": 25,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 40,
+      "weight": 25,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
@@ -238,26 +238,26 @@ export const PROGRAM = {
     "id": "lat-pd",
     "name": "Lat pulldown",
     "machineId": "lat-new",
-    "machine": "New lat pulldown · 5 kg increments",
+    "machine": "New lat pulldown · ~7 kg steps (66 / 73 / 80)",
     "unit": "stack total",
-    "increment": 5,
+    "increment": 7,
     "sets": [
      {
-      "weight": 65,
+      "weight": 66,
       "repMin": 8,
       "repMax": 10,
       "rir": 3,
       "rest": 150
      },
      {
-      "weight": 70,
+      "weight": 73,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
       "rest": 150
      },
      {
-      "weight": 75,
+      "weight": 73,
       "repMin": 6,
       "repMax": 8,
       "rir": 2,
@@ -274,32 +274,32 @@ export const PROGRAM = {
     "machineId": "cable-row",
     "machine": "Seated cable row · neutral handle",
     "unit": "stack total",
-    "increment": 5,
+    "increment": 7,
     "sets": [
      {
-      "weight": 75,
+      "weight": 66,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
       "rest": 120
      },
      {
-      "weight": 80,
+      "weight": 66,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
       "rest": 150
      },
      {
-      "weight": 80,
+      "weight": 66,
       "repMin": 8,
       "repMax": 10,
       "rir": 2,
       "rest": 150
      }
     ],
-    "cue": "Keep chest lifted; avoid throwing torso backward.",
-    "why": "80 kg × 8 confirmed 17 Nov.",
+    "cue": "Keep chest lifted; avoid throwing torso backward. Lower back still: no rocking.",
+    "why": "75 kg first set felt heavy twice with lower-back strain (23 & 30 Nov); reset to 66 kg × 8–10. Move to 73 once all three sets reach 10.",
     "groups": "back"
    },
    {
@@ -345,21 +345,21 @@ export const PROGRAM = {
     "increment": 2.5,
     "sets": [
      {
-      "weight": 20,
+      "weight": 22.5,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 120
      },
      {
-      "weight": 20,
+      "weight": 22.5,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 120
      },
      {
-      "weight": 20,
+      "weight": 25,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
@@ -499,28 +499,28 @@ export const PROGRAM = {
     "sets": [
      {
       "weight": 220,
-      "repMin": 8,
+      "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 250,
-      "repMin": 5,
-      "repMax": 7,
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
       "rir": 2,
       "rest": 180
      },
      {
-      "weight": 250,
-      "repMin": 5,
-      "repMax": 7,
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
       "rir": 2,
       "rest": 180
      }
     ],
     "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "250 kg × 5 completed twice on 18 Nov. Next target 6 clean reps.",
+    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -573,14 +573,14 @@ export const PROGRAM = {
       "rest": 90
      },
      {
-      "weight": 50,
+      "weight": 55,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 50,
+      "weight": 55,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
@@ -698,14 +698,14 @@ export const PROGRAM = {
     "increment": 2.5,
     "sets": [
      {
-      "weight": 40,
+      "weight": 25,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
       "rest": 90
      },
      {
-      "weight": 40,
+      "weight": 25,
       "repMin": 10,
       "repMax": 12,
       "rir": 2,
@@ -725,14 +725,14 @@ export const PROGRAM = {
     "increment": 0.5,
     "sets": [
      {
-      "weight": 4.5,
+      "weight": 5,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 4.5,
+      "weight": 5,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,

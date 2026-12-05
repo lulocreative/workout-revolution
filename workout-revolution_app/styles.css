@@ -220,7 +220,6 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 .latest-details .latest-notes{margin:10px 0 0}.latest-details .minilist{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.latest-chev{transition:none}}
 
-.program-card[data-action="open-plan"]{cursor:pointer}.program-card[data-action="open-plan"]:active{transform:scale(.99)}.program-go{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef1ea;flex:none}
-@media(max-width:720px){.program-card .program-go{grid-column:3;grid-row:1/3;align-self:center}.program-card[data-action="open-plan"]{grid-template-columns:27px minmax(0,1fr) auto}}
+
 
 .overview-grid>.card:nth-child(2){order:-1}

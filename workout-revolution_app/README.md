@@ -37,6 +37,13 @@ The tests cover load progression, machine comparison, incomplete records, RIR, s
 - **Settings:** JSON backups, restore, local reset, core-session target.
 - **PWA:** When hosted on HTTPS, can be installed to the home screen with offline caching. Works without a server after its first load, subject to browser/device storage rules.
 
+## Gyms (added 5 Dec 2026)
+Machines load differently between gyms, so the readiness check asks **Which gym?** (add your gyms once). Each workout stores its gym, and today's targets start from your **last visit to that same gym** (one increment more when progression is earned, ~10% less on a reduced day). A gym you've never logged there falls back to the program loads. History shows the gym on each session. Older sessions without a gym are only used when there's no gym-specific history.
+
+A set comment that mentions dizziness (e.g. "bit dizzy") now asks whether to flag it, so the safety stop applies.
+
+Program targets were updated from logged sessions 23 Nov – 4 Dec (EZ curl 25, leg press 220 × 6–10 ×3, seated row 66, lat pulldown 66/73/73, V pushdown 24.5/28/28, cable fly 11.25, flat DB 20, laterals 5, shrugs 22.5/22.5/25, leg extension 45/55/55, overhead triceps 17.5).
+
 ## Food & Recovery (added 25 Nov 2026)
 
 A **Food** tab sits next to Train. It is a planning and journaling aid, not a diet: every number is an estimate, and only meals you log count as eaten.

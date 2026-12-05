@@ -62,3 +62,20 @@ test('weights accept decimal comma and dot; junk is unknown, not zero', async ()
   assert.equal(toNumber('22,5'), 22.5); assert.equal(toNumber('22.5'), 22.5); assert.equal(toNumber(' 47,25 '), 47.25);
   assert.equal(toNumber(''), null); assert.equal(toNumber('abc'), null); assert.equal(toNumber(0), 0);
 });
+
+test('gym-aware: targets come from the last visit to the same gym, other gyms are not compared', async () => {
+  const { comparableHistory, lastAtGym, gymTargets, recommend, mentionsDizziness } = await import('../lib/coach.js');
+  const s = (date, gym, w) => ({ date, gym, type: 'pull', source: 'recorded', exercises: [{ exerciseId: 'seated-row', machineId: 'cable-row', plannedSets: 3, sets: w.map(x => ({ weight: x, reps: 8, rir: 2 })) }] });
+  const h = [s('2026-11-20', null, [80, 80, 80]), s('2026-11-23', 'SATS A', [75, 65, 65]), s('2026-11-30', 'SATS B', [50, 50, 50])];
+  assert.equal(comparableHistory(h, 'seated-row', 'cable-row', null, 'SATS A').length, 1);
+  assert.equal(comparableHistory(h, 'seated-row', 'cable-row').length, 3);
+  const last = lastAtGym(h, 'seated-row', 'cable-row', 'SATS A');
+  assert.deepEqual(last.sets.map(x => x.weight), [75, 65, 65]);
+  assert.equal(lastAtGym(h, 'seated-row', 'cable-row', 'New gym'), null);
+  const ex = PROGRAM.pull.exercises.find(e => e.id === 'seated-row');
+  const rec = recommend(ex, h, { before: '2026-12-07', gym: 'SATS B' });
+  assert.deepEqual(gymTargets(rec, lastAtGym(h, 'seated-row', 'cable-row', 'SATS B'), ex.increment).map(x => x.weight), [50, 50, 50]);
+  assert.deepEqual(gymTargets({ action: 'increase', sets: ex.sets }, last, 7).map(x => x.weight), [82, 72, 72]);
+  assert.deepEqual(gymTargets(rec, null).map(x => x.weight), rec.sets.map(x => x.weight)); // new gym: program loads
+  assert.ok(mentionsDizziness('Light weight but dizziness') && mentionsDizziness('bit dizzy') && !mentionsDizziness('It burns'));
+});

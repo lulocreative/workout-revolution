@@ -239,3 +239,9 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 .walk-btn{width:100%;justify-content:center;min-height:50px;font-size:15.5px}
 
 .extras-card+.meal-tip{margin-top:0;margin-bottom:18px}
+
+.chart-svg{height:auto;max-height:300px}.chart-label{font-size:11px}.chart-unit{font-size:11px;fill:#7b8c7e;font-weight:700}.chart-val{font-size:12px;font-weight:800;fill:#1e3224}
+.chart-help{margin:14px 0 0;font-size:14px;line-height:1.5;color:#3d4a41}.chart-one{margin-top:18px;padding:22px;border-radius:14px;background:#f2f5ee;display:grid;gap:6px}.chart-one b{font-size:32px;letter-spacing:-.03em}.chart-one span{font-size:14px;color:#5c6a60;line-height:1.45}
+.trend-sum{display:flex;gap:12px;align-items:baseline;margin-top:14px;padding:12px 14px;border-radius:12px;background:#eef7dc}.trend-sum b{font-size:22px;letter-spacing:-.02em;color:#2f5a14}.trend-sum span{font-size:13.5px;color:#3d4a41;line-height:1.4}.trend-sum.down{background:#fdf0e3}.trend-sum.down b{color:#93560f}.trend-sum.flat{background:#f2f5ee}.trend-sum.flat b{color:#3d4a41}
+.trend-list{list-style:none;margin:14px 0 0;padding:0;display:grid}.trend-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:14px}.trend-list li span{color:#5c6a60}
+.trend-sum b{white-space:nowrap}

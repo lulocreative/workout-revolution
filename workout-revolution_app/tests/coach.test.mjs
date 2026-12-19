@@ -41,8 +41,8 @@ test('every exercise has an embeddable default form video',()=>{for(const [id,t]
 import {sessionsThisWeek} from '../lib/coach.js';
 test('"this week" counts Monday to Sunday, not the last 7 days',()=>{const h=['2026-11-17','2026-11-18','2026-11-20'].map(date=>({date}));const mon=new Date('2026-11-23T10:00:00Z');assert.equal(sessionsThisWeek(h,mon),0);assert.equal(sessionsThisWeek([...h,{date:'2026-11-23'}],mon),1);assert.equal(sessionsThisWeek(h,new Date('2026-11-22T10:00:00Z')),3)});
 import {warmupSets,withWarmups} from '../lib/coach.js';
-test('warm-ups ramp to ~50/70/85% rounded down to the machine step',()=>{assert.deepEqual(warmupSets(22.5,2.5),[{weight:10,reps:10},{weight:15,reps:5},{weight:17.5,reps:3}]);assert.deepEqual(warmupSets(220,10),[{weight:110,reps:10},{weight:150,reps:5},{weight:180,reps:3}]);assert.deepEqual(warmupSets(0,2.5),[])});
-test('only the first big lift of each muscle group gets warm-ups',()=>{const ex=(id,groups,w)=>({id,groups,increment:2.5,targetSets:[{weight:w}]});const r=withWarmups([ex('incline-db','chest',20),ex('cable-fly','chest',10),ex('flat-db','chest',17.5),ex('lateral-cable','shoulders',4.5)]);assert.equal(r[0].warmups.length,3);assert.equal(r[1].warmups.length,0);assert.equal(r[2].warmups.length,0);assert.equal(r[3].warmups.length,0)});
+test('one warm-up set at ~60% rounded down to the machine step',()=>{assert.deepEqual(warmupSets(22.5,2.5),[{weight:12.5,reps:8}]);assert.deepEqual(warmupSets(220,10),[{weight:130,reps:8}]);assert.deepEqual(warmupSets(0,2.5),[])});
+test('only the first big lift of each muscle group gets warm-ups',()=>{const ex=(id,groups,w)=>({id,groups,increment:2.5,targetSets:[{weight:w}]});const r=withWarmups([ex('incline-db','chest',20),ex('cable-fly','chest',10),ex('flat-db','chest',17.5),ex('lateral-cable','shoulders',4.5)]);assert.equal(r[0].warmups.length,1);assert.equal(r[1].warmups.length,0);assert.equal(r[2].warmups.length,0);assert.equal(r[3].warmups.length,0)});
 test('warm-ups never count as working sets',()=>{const s={exercises:[{exerciseId:'x',warmups:[{weight:10,reps:10}],sets:[{weight:20,reps:8}]}]};assert.equal(buildSummary(s).sets,1)});
 import {plannedWorkout} from '../lib/coach.js';
 test('weekly plan: Mon Pull, Tue Push, Thu Legs, Sat Chest + Arms',()=>{const at=d=>new Date(`${d}T09:00:00Z`);
@@ -80,8 +80,8 @@ test('gym-aware: targets come from the last visit to the same gym, other gyms ar
   assert.ok(mentionsDizziness('Light weight but dizziness') && mentionsDizziness('bit dizzy') && !mentionsDizziness('It burns'));
 });
 
-test('leg press gets two disc-friendly warm-ups', async () => {
+test('leg press gets one disc-friendly warm-up', async () => {
   const { warmupSets } = await import('../lib/coach.js');
-  assert.deepEqual(warmupSets(220, 10, 'leg-press'), [{ weight: 100, reps: 10 }, { weight: 160, reps: 5 }]);
-  assert.equal(warmupSets(30, 2.5, 'incline-db').length, 3);
+  assert.deepEqual(warmupSets(220, 10, 'leg-press'), [{ weight: 100, reps: 8 }]);
+  assert.equal(warmupSets(30, 2.5, 'incline-db').length, 1);
 });

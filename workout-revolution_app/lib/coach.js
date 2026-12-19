@@ -76,17 +76,17 @@ export function sessionsThisWeek(sessions = [], now = new Date()) {
   const monday = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
   return sessions.filter(s => s.date && s.date >= monday && s.date <= today).length;
 }
-// Ramp-up warm-up sets before the first heavy lift of a muscle group: ~50% x10, ~70% x5, ~85% x3 of the first
+// One quick warm-up set before the first heavy lift of a muscle group: ~60% x8 of the first
 // working weight, rounded DOWN to the machine's increment. Warm-ups never count as working sets or progression.
 export const WARMUP_LIFTS = new Set(['incline-db', 'flat-db', 'lat-pd', 'seated-row', 'leg-press']);
 // Plate-loaded lifts get fewer, coarser warm-ups so there is less disc swapping.
-export const WARMUP_SCHEMES = { 'leg-press': { steps: [[0.5, 10], [0.75, 5]], round: 20 } };
+export const WARMUP_SCHEMES = { 'leg-press': { steps: [[0.5, 8]], round: 20 } };
 export function warmupSets(workWeight, increment = 2.5, id = null) {
   const w = Number(workWeight), scheme = WARMUP_SCHEMES[id];
   const inc = scheme?.round || Number(increment) || 2.5;
   if (!Number.isFinite(w) || w <= 0) return [];
   const out = [];
-  for (const [pct, reps] of scheme?.steps || [[0.5, 10], [0.7, 5], [0.85, 3]]) {
+  for (const [pct, reps] of scheme?.steps || [[0.6, 8]]) {
     const kg = Math.floor((w * pct) / inc + 1e-9) * inc;
     const weight = Math.round(kg * 100) / 100;
     if (weight > 0 && weight < w && !out.some(s => s.weight === weight)) out.push({ weight, reps });

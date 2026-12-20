@@ -77,3 +77,15 @@ export const HISTORY=[
  ]}
 ];
 export const INITIAL_MEASUREMENTS=[{id:'m-20260804',date:'2026-08-04',weight:93,waist:null,arm:null,sleep:null,energy:null,note:'Weight reported Aug 2026. Height 180 cm.'}];
+
+// Special sessions: ready-made variants for specific situations (missed days, sore back, low energy).
+// They reuse the normal exercises (same machines, so history and progression stay comparable) with fewer sets.
+// Loads are never stored here; the app works them out on the device from your own history.
+const pick=(type,id,n)=>{const all=[...PROGRAM[type].exercises,...(PROGRAM[type].bonus||[])],e=structuredClone(all.find(x=>x.id===id));while(e.sets.length<n)e.sets.push({...e.sets.at(-1)});e.sets=e.sets.slice(0,n);return e};
+export const SPECIAL_ORDER=['catchup','legs-back','arms','light'];
+Object.assign(PROGRAM,{
+  catchup:{special:true,label:'Catch-up · Legs + biceps',short:'Missed legs and arms this week',duration:'55–65 min',accent:'SPECIAL · CATCH-UP',exercises:[pick('legs','leg-press',3),pick('legs','lying-curl',3),pick('legs','leg-extension',2),pick('legs','calf-press',3),pick('pull','preacher-db',2),pick('pull','hammer-db',2)]},
+  'legs-back':{special:true,label:'Legs · back-friendly',short:'Normal legs without back extension',duration:'50 min',accent:'SPECIAL · SORE LOWER BACK',exercises:[pick('legs','leg-press',3),pick('legs','lying-curl',3),pick('legs','leg-extension',3),pick('legs','calf-press',3)]},
+  arms:{special:true,label:'Arms · biceps + triceps',short:'Supported curls and pushdowns, no incline curl',duration:'40 min',accent:'SPECIAL · ARMS',exercises:[pick('pull','preacher-db',2),pick('pull','hammer-db',2),pick('push','v-pushdown',2),pick('push','oh-triceps',2)]},
+  light:{special:true,label:'Light day · machines only',short:'Low energy or poor sleep. Seated, stop well short of failure',duration:'30–35 min',accent:'SPECIAL · LOW ENERGY',exercises:[pick('legs','leg-press',2),pick('pull','lat-pd',2),pick('pull','seated-row',2),pick('pull','preacher-db',2)]}
+});

@@ -502,21 +502,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -524,7 +524,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -632,21 +632,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 220,
       "repMin": 12,
       "repMax": 15,
       "rir": 1,
@@ -794,21 +794,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -816,7 +816,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -890,21 +890,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 220,
       "repMin": 12,
       "repMax": 15,
       "rir": 1,
@@ -990,21 +990,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -1012,7 +1012,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -1093,21 +1093,21 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 200,
       "repMin": 12,
       "repMax": 15,
       "rir": 2,
       "rest": 75
      },
      {
-      "weight": 150,
+      "weight": 220,
       "repMin": 12,
       "repMax": 15,
       "rir": 1,
@@ -1256,14 +1256,14 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 220,
+      "weight": 250,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -1271,7 +1271,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {

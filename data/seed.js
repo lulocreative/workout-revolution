@@ -777,6 +777,587 @@ export const PROGRAM = {
     "groups": "forearms"
    }
   ]
+ },
+ "catchup": {
+  "special": true,
+  "label": "Catch-up · Legs + biceps",
+  "short": "Missed legs and arms this week",
+  "duration": "55–65 min",
+  "accent": "SPECIAL · CATCH-UP",
+  "exercises": [
+   {
+    "id": "leg-press",
+    "name": "45° leg press",
+    "machineId": "sled-45",
+    "machine": "45° sled · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 3,
+      "rest": 180
+     },
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 180
+     },
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 180
+     }
+    ],
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
+    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "groups": "quads"
+   },
+   {
+    "id": "lying-curl",
+    "name": "Lying leg curl",
+    "machineId": "lying-curl",
+    "machine": "Lying hamstring curl machine · NOT seated",
+    "unit": "stack total",
+    "increment": 5,
+    "sets": [
+     {
+      "weight": 46,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 3,
+      "rest": 90
+     },
+     {
+      "weight": 53,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 53,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Hips stay down; control lowering.",
+    "why": "01 Nov confirmed 46×12, 53×10, 53×8. Nov 18 loads partly reported, reps not verified.",
+    "groups": "hamstrings"
+   },
+   {
+    "id": "leg-extension",
+    "name": "Seated leg extension",
+    "machineId": "seated-extension",
+    "machine": "Seated quad extension · straighten knees",
+    "unit": "stack total",
+    "increment": 5,
+    "sets": [
+     {
+      "weight": 45,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 3,
+      "rest": 90
+     },
+     {
+      "weight": 55,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Smooth knee extension; no swing or hard lockout.",
+    "why": "Not interchangeable with lying leg curls. We track these separately.",
+    "groups": "quads",
+    "provisional": true
+   },
+   {
+    "id": "calf-press",
+    "name": "Leg press calf raise",
+    "machineId": "sled-45-calf",
+    "machine": "45° sled · calf press only · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 2,
+      "rest": 75
+     },
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 2,
+      "rest": 75
+     },
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 1,
+      "rest": 75
+     }
+    ],
+    "cue": "Safety catch set. Balls of feet stable. Move through ankles only.",
+    "why": "User prefers this over seated calf machine reracking.",
+    "groups": "calves",
+    "provisional": true
+   },
+   {
+    "id": "preacher-db",
+    "name": "Preacher dumbbell curl",
+    "machineId": "preacher-db-bench",
+    "machine": "Supported upper arm on preacher / incline bench",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
+    "why": "Trial introduced; start conservative.",
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
+    "provisional": true
+   },
+   {
+    "id": "hammer-db",
+    "name": "Hammer DB curl",
+    "machineId": "hammer-db",
+    "machine": "Standing · neutral grip dumbbells",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Thumbs up, elbows near ribs, no torso swing.",
+    "why": "Forearm and brachialis priority; 14 × 12 reported previously.",
+    "groups": "biceps"
+   }
+  ]
+ },
+ "legs-back": {
+  "special": true,
+  "label": "Legs · back-friendly",
+  "short": "Normal legs without back extension",
+  "duration": "50 min",
+  "accent": "SPECIAL · SORE LOWER BACK",
+  "exercises": [
+   {
+    "id": "leg-press",
+    "name": "45° leg press",
+    "machineId": "sled-45",
+    "machine": "45° sled · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 3,
+      "rest": 180
+     },
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 180
+     },
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 180
+     }
+    ],
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
+    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "groups": "quads"
+   },
+   {
+    "id": "lying-curl",
+    "name": "Lying leg curl",
+    "machineId": "lying-curl",
+    "machine": "Lying hamstring curl machine · NOT seated",
+    "unit": "stack total",
+    "increment": 5,
+    "sets": [
+     {
+      "weight": 46,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 3,
+      "rest": 90
+     },
+     {
+      "weight": 53,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 53,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Hips stay down; control lowering.",
+    "why": "01 Nov confirmed 46×12, 53×10, 53×8. Nov 18 loads partly reported, reps not verified.",
+    "groups": "hamstrings"
+   },
+   {
+    "id": "leg-extension",
+    "name": "Seated leg extension",
+    "machineId": "seated-extension",
+    "machine": "Seated quad extension · straighten knees",
+    "unit": "stack total",
+    "increment": 5,
+    "sets": [
+     {
+      "weight": 45,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 3,
+      "rest": 90
+     },
+     {
+      "weight": 55,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 55,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Smooth knee extension; no swing or hard lockout.",
+    "why": "Not interchangeable with lying leg curls. We track these separately.",
+    "groups": "quads",
+    "provisional": true
+   },
+   {
+    "id": "calf-press",
+    "name": "Leg press calf raise",
+    "machineId": "sled-45-calf",
+    "machine": "45° sled · calf press only · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 2,
+      "rest": 75
+     },
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 2,
+      "rest": 75
+     },
+     {
+      "weight": 150,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 1,
+      "rest": 75
+     }
+    ],
+    "cue": "Safety catch set. Balls of feet stable. Move through ankles only.",
+    "why": "User prefers this over seated calf machine reracking.",
+    "groups": "calves",
+    "provisional": true
+   }
+  ]
+ },
+ "arms": {
+  "special": true,
+  "label": "Arms · biceps + triceps",
+  "short": "Supported curls and pushdowns, no incline curl",
+  "duration": "40 min",
+  "accent": "SPECIAL · ARMS",
+  "exercises": [
+   {
+    "id": "preacher-db",
+    "name": "Preacher dumbbell curl",
+    "machineId": "preacher-db-bench",
+    "machine": "Supported upper arm on preacher / incline bench",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
+    "why": "Trial introduced; start conservative.",
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
+    "provisional": true
+   },
+   {
+    "id": "hammer-db",
+    "name": "Hammer DB curl",
+    "machineId": "hammer-db",
+    "machine": "Standing · neutral grip dumbbells",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Thumbs up, elbows near ribs, no torso swing.",
+    "why": "Forearm and brachialis priority; 14 × 12 reported previously.",
+    "groups": "biceps"
+   },
+   {
+    "id": "v-pushdown",
+    "name": "V-handle pushdown",
+    "machineId": "v-cable",
+    "machine": "High cable · V attachment",
+    "unit": "stack total",
+    "increment": 3.5,
+    "sets": [
+     {
+      "weight": 24.5,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 28,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Elbows pinned to sides; control the return.",
+    "why": "Last confirmed top: 28.74 kg × 10 @ RIR 1 on 14 Nov.",
+    "groups": "triceps"
+   },
+   {
+    "id": "oh-triceps",
+    "name": "Overhead cable triceps extension",
+    "machineId": "rope-cable",
+    "machine": "High cable · rope · facing away",
+    "unit": "stack total",
+    "increment": 1.25,
+    "sets": [
+     {
+      "weight": 17.5,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 17.5,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Elbows steady; hands come closer behind head, separate gently on extension.",
+    "why": "Keep long-head triceps work, avoid heavy grinders.",
+    "groups": "triceps"
+   }
+  ]
+ },
+ "light": {
+  "special": true,
+  "label": "Light day · machines only",
+  "short": "Low energy or poor sleep. Seated, stop well short of failure",
+  "duration": "30–35 min",
+  "accent": "SPECIAL · LOW ENERGY",
+  "exercises": [
+   {
+    "id": "leg-press",
+    "name": "45° leg press",
+    "machineId": "sled-45",
+    "machine": "45° sled · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 3,
+      "rest": 180
+     },
+     {
+      "weight": 220,
+      "repMin": 6,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 180
+     }
+    ],
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
+    "why": "220 kg × 8/7/6 on 26 Nov and 4 Dec with RIR 2–3 (\"I feel the pressure\"): all three sets at 220, build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "groups": "quads"
+   },
+   {
+    "id": "lat-pd",
+    "name": "Lat pulldown",
+    "machineId": "lat-new",
+    "machine": "New lat pulldown · ~7 kg steps (66 / 73 / 80)",
+    "unit": "stack total",
+    "increment": 7,
+    "sets": [
+     {
+      "weight": 66,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 3,
+      "rest": 150
+     },
+     {
+      "weight": 73,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 150
+     }
+    ],
+    "cue": "Pull elbows down toward ribs; avoid leaning back excessively.",
+    "why": "75 kg top load reported 17 Nov; rep count not verified.",
+    "groups": "back"
+   },
+   {
+    "id": "seated-row",
+    "name": "Seated cable row",
+    "machineId": "cable-row",
+    "machine": "Seated cable row · neutral handle",
+    "unit": "stack total",
+    "increment": 7,
+    "sets": [
+     {
+      "weight": 66,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 120
+     },
+     {
+      "weight": 66,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 150
+     }
+    ],
+    "cue": "Keep chest lifted; avoid throwing torso backward. Lower back still: no rocking.",
+    "why": "75 kg first set felt heavy twice with lower-back strain (23 & 30 Nov); reset to 66 kg × 8–10. Move to 73 once all three sets reach 10.",
+    "groups": "back"
+   },
+   {
+    "id": "preacher-db",
+    "name": "Preacher dumbbell curl",
+    "machineId": "preacher-db-bench",
+    "machine": "Supported upper arm on preacher / incline bench",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
+    "why": "Trial introduced; start conservative.",
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
+    "provisional": true
+   }
+  ]
  }
 };
 export const PROFILE = {

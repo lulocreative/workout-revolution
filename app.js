@@ -1,4 +1,5 @@
-import {PROGRAM,PROFILE,SPECIAL_ORDER} from './data/seed.js';
+import {PROGRAM,PROFILE} from './data/seed.js';
+const SPECIAL_ORDER=Object.keys(PROGRAM).filter(k=>PROGRAM[k].special);
 import {loadState,saveState,downloadBackup,replaceState,resetState} from './lib/storage.js';
 import {TECHNIQUE,youtubeSearch,isSafeVideoUrl,youtubeId,youtubeEmbed,youtubeWatch} from './data/technique.js';
 import {PROVIDERS,loadAISettings,saveAISettings,clearAIKey,buildSystemPrompt,parseProposal,validateProposal,askCoach} from './lib/ai.js';

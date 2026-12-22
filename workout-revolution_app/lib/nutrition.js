@@ -177,8 +177,26 @@ export const FOODS = [
   { id: 'dairy', name: 'Regular milk / yogurt', unit: 'glass / pot', step: 1, def: 1, group: 'extra', p: 8, kcal: 120, c: 12, f: 4, dairy: 'regular' },
   { id: 'nuts', name: 'Nuts', unit: 'small handful (30 g)', step: 1, def: 1, group: 'extra', p: 6, kcal: 180, c: 5, f: 15 },
   { id: 'oil', name: 'Olive oil / butter', unit: 'tbsp', step: 1, def: 1, group: 'extra', p: 0, kcal: 110, c: 0, f: 12.5 },
-  { id: 'chocolate', name: 'Dark chocolate', unit: '25 g', step: 1, def: 1, group: 'extra', p: 2, kcal: 150, c: 11, f: 10.5 }
+  { id: 'chocolate', name: 'Dark chocolate', unit: '25 g', step: 1, def: 1, group: 'extra', p: 2, kcal: 150, c: 11, f: 10.5 },
+  { id: 'bread', name: 'Bread (regular slice)', unit: 'slice', step: 1, def: 2, group: 'carb', p: 3, kcal: 80, c: 15, f: 1, alias: 'sandwich loaf white baguette bun roll' },
+  { id: 'burger', name: 'Burger (bun, patty, cheese)', unit: 'burger', step: 0.5, def: 1, group: 'extra', p: 26, kcal: 520, c: 38, f: 26, rich: true, alias: 'hamburger cheeseburger fast food' },
+  { id: 'pizza', name: 'Pizza', unit: 'slice', step: 1, def: 2, group: 'extra', p: 11, kcal: 270, c: 33, f: 10, alias: 'takeaway' },
+  { id: 'fries', name: 'Fries / chips', unit: 'portion', step: 0.5, def: 1, group: 'extra', p: 4, kcal: 365, c: 48, f: 17, rich: true, alias: 'french fries chips potato' },
+  { id: 'crisps', name: 'Crisps', unit: 'handful (30 g)', step: 1, def: 1, group: 'extra', p: 2, kcal: 160, c: 15, f: 10, alias: 'chips snack' },
+  { id: 'cookie', name: 'Biscuit / cookie / pastry', unit: 'piece', step: 1, def: 1, group: 'extra', p: 2, kcal: 150, c: 20, f: 7, alias: 'cake croissant bun sweet' },
+  { id: 'icecream', name: 'Ice cream', unit: 'scoop', step: 1, def: 2, group: 'extra', p: 2, kcal: 130, c: 16, f: 7, alias: 'dessert' },
+  { id: 'beer', name: 'Beer', unit: 'bottle (330 ml)', step: 1, def: 1, group: 'extra', p: 1, kcal: 145, c: 12, f: 0, alias: 'alcohol drink' },
+  { id: 'wine', name: 'Wine', unit: 'glass (150 ml)', step: 1, def: 1, group: 'extra', p: 0, kcal: 125, c: 4, f: 0, alias: 'alcohol drink red white' },
+  { id: 'latte', name: 'Coffee with milk (latte)', unit: 'cup', step: 1, def: 1, group: 'extra', p: 6, kcal: 110, c: 9, f: 5, alias: 'cappuccino flat white' },
+  { id: 'proteinbar', name: 'Protein bar', unit: 'bar', step: 1, def: 1, group: 'protein', p: 20, kcal: 220, c: 20, f: 8, alias: 'snack' }
 ];
+// Typed search for the food builder: matches the name, the unit and a few everyday synonyms.
+export function foodMatches(food, query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return true;
+  const hay = `${food.name} ${food.unit} ${food.alias || ''}`.toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
 export const FOOD_GROUPS = [['canteen', 'Canteen / eating out'], ['protein', 'Protein'], ['carb', 'Carbs'], ['veg', 'Veg & fruit'], ['extra', 'Extras']];
 export const getFood = (id) => FOODS.find(f => f.id === id) || null;
 const fmtQty = (f, q) => f.unit === '½ avocado' ? (q === 1 ? '½ avocado' : `${q / 2} avocados`) : f.unit === 'egg' ? `${q} egg${q === 1 ? '' : 's'}` : f.unit === 'slice' ? `${q} slice${q === 1 ? '' : 's'} ${f.id === 'toast' ? 'toast' : 'cheese'}` : `${q}× ${f.unit} ${f.name.toLowerCase()}`;

@@ -188,6 +188,8 @@ export const FOODS = [
   { id: 'beer', name: 'Beer', unit: 'bottle (330 ml)', step: 1, def: 1, group: 'extra', p: 1, kcal: 145, c: 12, f: 0, alias: 'alcohol drink' },
   { id: 'wine', name: 'Wine', unit: 'glass (150 ml)', step: 1, def: 1, group: 'extra', p: 0, kcal: 125, c: 4, f: 0, alias: 'alcohol drink red white' },
   { id: 'latte', name: 'Coffee with milk (latte)', unit: 'cup', step: 1, def: 1, group: 'extra', p: 6, kcal: 110, c: 9, f: 5, alias: 'cappuccino flat white' },
+  { id: 'skyr-spoon', name: 'Skyr, by the spoon', unit: 'spoon (30 g)', step: 1, def: 2, group: 'protein', p: 3.2, kcal: 19, c: 1.2, f: 0.1, dairy: 'lf', alias: 'yogurt yoghurt dessert' },
+  { id: 'cottage-spoon', name: 'Cottage cheese, by the spoon', unit: 'spoon (30 g)', step: 1, def: 2, group: 'protein', p: 3.3, kcal: 27, c: 0.9, f: 1.2, dairy: 'lf', alias: 'dessert' },
   { id: 'proteinbar', name: 'Protein bar', unit: 'bar', step: 1, def: 1, group: 'protein', p: 20, kcal: 220, c: 20, f: 8, alias: 'snack' }
 ];
 // Typed search for the food builder: matches the name, the unit and a few everyday synonyms.

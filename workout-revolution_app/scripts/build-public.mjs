@@ -41,6 +41,7 @@ for (const d of ['lib', 'assets']) await cp(join(root, d), join(out, d), { recur
 for (const f of await readdir(join(out, 'lib'))) {
   const p = join(out, 'lib', f); await writeFile(p, scrub(await readFile(p, 'utf8')));
 }
+await writeFile(join(out, 'data', 'foods-more.js'), await readFile(join(root, 'data', 'foods-more.js'), 'utf8'));
 await writeFile(join(out, 'data', 'technique.js'), scrub(await readFile(join(root, 'data', 'technique.js'), 'utf8')));
 // Nutrition seed: recipes and plan are fine to publish; the personal history (weight, health notes) is not.
 {

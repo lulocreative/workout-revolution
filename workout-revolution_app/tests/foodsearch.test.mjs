@@ -5,3 +5,8 @@ test('typing a food finds it by name or everyday synonym',()=>{const hit=q=>FOOD
  assert.equal(hit('').length,FOODS.length);assert.deepEqual(hit('zzzz'),[])});
 test('new everyday foods have sane numbers',()=>{for(const id of ['bread','burger','pizza','fries','beer','wine'])assert.ok(getFood(id).kcal>0)});
 test('big-spoon portions of skyr and cottage cheese exist for dessert logging',()=>{const m=mealFromItems([{foodId:'skyr-spoon',qty:2},{foodId:'cottage-spoon',qty:2}]);assert.ok(m.nutrition.proteinG>=18&&m.nutrition.proteinG<=22);assert.ok(m.nutrition.kcal<160)});
+import {queryAmount,hasQuery} from '../lib/nutrition.js';
+test('typing "2 slices ham" finds ham and reads the amount',()=>{assert.equal(queryAmount('2 slices ham'),2);assert.equal(queryAmount('ham'),null);assert.ok(hasQuery('2 slices ham'));assert.ok(!hasQuery('2'));
+ const ids=q=>FOODS.filter(f=>foodMatches(f,q)).map(f=>f.id);assert.ok(ids('2 slices ham').includes('ham'));assert.ok(ids('slice cheese').includes('slice-cheese'));assert.ok(ids('eggs').includes('egg'))});
+test('every food has calories that roughly match its macros (catches typos)',()=>{const bad=FOODS.filter(f=>f.kcal>40&&!/alcohol/.test(f.alias||'')).filter(f=>{const est=4*f.p+4*f.c+9*f.f;return Math.abs(est-f.kcal)>Math.max(35,0.3*f.kcal)}).map(f=>`${f.id}: ${f.kcal} vs ${Math.round(4*f.p+4*f.c+9*f.f)}`);assert.deepEqual(bad,[])});
+test('food ids are unique',()=>{const ids=FOODS.map(f=>f.id);assert.equal(new Set(ids).size,ids.length)});

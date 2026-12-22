@@ -3,8 +3,9 @@
 import { NUTRITION } from './data/nutrition.js';
 import { SLOTS, CATEGORIES, SERVING_STEPS, DAY_NAMES, getRecipe, findRecipes, scaleRecipe, weekPlan, swapOptions, shoppingList, shoppingText,
   journalEntryFromRecipe, customJournalEntry, journalForDate, proteinForDate, dayContext, sumNutrition,
-  FOODS, FOOD_GROUPS, getFood, foodMatches, mealFromItems, mealFeedback, builtJournalEntry, suppStreak, suppWeek } from './lib/nutrition.js';
+  FOODS, FOOD_GROUPS, getFood, foodMatches, hasQuery, queryAmount, mealFromItems, mealFeedback, builtJournalEntry, suppStreak, suppWeek } from './lib/nutrition.js';
 
+const shown = (f, q) => (!f.more || hasQuery(q)) && foodMatches(f, q);
 export function createFood(ctx) {
   const { esc, ico } = ctx;
   const ui = { tab: 'today', cat: 'all', query: '', sheet: null };
@@ -175,9 +176,9 @@ export function createFood(ctx) {
         <div class="chip-row" role="group" aria-label="Meal">${['breakfast', 'lunch', 'dinner', 'snack'].map(k => `<button class="pick ${s.slot === k ? 'on' : ''}" data-action="food-b-slot" data-slot="${k}">${SLOT_LABEL[k]}</button>`).join('')}</div>
         <div class="plate">${m.rows.length ? m.rows.map(r => `<div class="plate-row"><div><b>${esc(r.food.name)}</b><span class="small muted">${r.qty} × ${esc(r.food.unit)} · ≈ ${g(r.food.p * r.qty)} g protein</span></div><div class="qty"><button type="button" data-action="food-qty" data-id="${r.foodId}" data-d="-1" aria-label="Less ${esc(r.food.name)}">−</button><b>${r.qty}</b><button type="button" data-action="food-qty" data-id="${r.foodId}" data-d="1" aria-label="More ${esc(r.food.name)}">+</button></div></div>`).join('') : '<p class="small muted">Tap foods below to add them to your plate.</p>'}</div>
         <div class="fb-panel"><div class="fb-total"><b>${m.nutrition.proteinG == null ? '—' : `≈ ${m.nutrition.proteinG} g protein`}</b><span>${m.nutrition.kcal == null ? '' : `≈ ${m.nutrition.kcal} kcal`} ${est}</span></div>${fbList(fb)}</div>
-        <div class="form-field" style="margin-top:14px"><label for="fb-search">Search foods</label><input id="fb-search" type="search" data-food="b-search" value="${esc(s.q || '')}" placeholder="Type a food, e.g. bread, burger, pizza" autocomplete="off" enterkeyhint="search"/></div>
+        <div class="form-field" style="margin-top:14px"><label for="fb-search">Search foods</label><input id="fb-search" type="search" data-food="b-search" value="${esc(s.q || '')}" placeholder="Type a food, e.g. ham, 2 cheese, burger" autocomplete="off" enterkeyhint="search"/><p class="small muted" style="margin-top:6px">Search ${FOODS.length}+ foods. Type a number first to set the amount, e.g. "2 ham".</p></div>
         <div id="fb-nomatch" class="notice" style="margin-top:10px" ${FOODS.some(f => foodMatches(f, s.q)) ? 'hidden' : ''}><span id="fb-nomatch-text">${esc(s.q ? `No match for "${s.q}".` : '')}</span> <button type="button" class="link-btn" data-action="food-open-custom" data-name="${esc(s.q || '')}">Log it as a free meal</button></div>
-        ${FOOD_GROUPS.map(([k, l]) => `<div class="add-group" data-group="${k}" ${FOODS.some(f => f.group === k && foodMatches(f, s.q)) ? '' : 'hidden'}><h4 class="add-h">${l}</h4><div class="add-grid">${FOODS.filter(f => f.group === k).map(f => `<button type="button" class="add-food ${s.items[f.id] ? 'in' : ''}" data-action="food-add" data-id="${f.id}" ${foodMatches(f, s.q) ? '' : 'hidden'}>${s.items[f.id] ? ico('check', 14) : ico('plus', 14)} ${esc(f.name)}</button>`).join('')}</div></div>`).join('')}
+        ${FOOD_GROUPS.map(([k, l]) => `<div class="add-group" data-group="${k}" ${FOODS.some(f => f.group === k && shown(f, s.q)) ? '' : 'hidden'}><h4 class="add-h">${l}</h4><div class="add-grid">${FOODS.filter(f => f.group === k).map(f => `<button type="button" class="add-food ${s.items[f.id] ? 'in' : ''}" data-action="food-add" data-id="${f.id}" ${shown(f, s.q) ? '' : 'hidden'}>${s.items[f.id] ? ico('check', 14) : ico('plus', 14)} ${esc(f.name)}</button>`).join('')}</div></div>`).join('')}
         <form id="food-build-form" class="stack" style="gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
           <div class="modal-grid" style="margin-top:0"><div class="form-field"><label for="fbd-date">Date</label><input id="fbd-date" type="date" data-food="b-date" value="${esc(s.date)}" required/></div><div class="form-field"><label for="fbd-name">Name (optional)</label><input id="fbd-name" data-food="b-name" maxlength="80" value="${esc(s.name)}" placeholder="${esc(m.name || 'e.g. My breakfast')}"/></div></div>
           <label class="checkbox-line"><input type="checkbox" name="save" ${s.save ? 'checked' : ''} data-food="b-save"/> Save to My meals for one-tap logging</label>
@@ -235,7 +236,7 @@ export function createFood(ctx) {
       case 'food-open-custom': return open({ kind: 'custom', name: el.dataset.name || '' });
       case 'food-open-build': { const from = (n.myMeals || []).find(m => m.id === el.dataset.from); return open({ kind: 'build', slot: from?.slot || (new Date().getHours() < 11 ? 'breakfast' : new Date().getHours() < 15 ? 'lunch' : 'dinner'), date, name: from?.name || '', save: false, items: Object.fromEntries((from?.items || []).map(i => [i.foodId, i.qty])) }); }
       case 'food-b-slot': ui.sheet.slot = el.dataset.slot; return reSheet();
-      case 'food-add': { const f = getFood(el.dataset.id); if (!f) return; if (ui.sheet.items[f.id]) delete ui.sheet.items[f.id]; else ui.sheet.items[f.id] = f.def; return reSheet(); }
+      case 'food-add': { const f = getFood(el.dataset.id); if (!f) return; if (ui.sheet.items[f.id]) delete ui.sheet.items[f.id]; else ui.sheet.items[f.id] = queryAmount(ui.sheet.q) ?? f.def; return reSheet(); }
       case 'food-qty': { const f = getFood(el.dataset.id), cur = ui.sheet.items[f.id] || 0, next = Math.round((cur + Number(el.dataset.d) * f.step) * 10) / 10; if (next <= 0) delete ui.sheet.items[f.id]; else ui.sheet.items[f.id] = next; return reSheet(); }
       case 'food-my-log': { const m = (n.myMeals || []).find(x => x.id === el.dataset.id); if (!m) return; n.journal.push(builtJournalEntry({ date, slot: m.slot, items: m.items, name: m.name })); save(); ctx.render(); const fb = mealFeedback(mealFromItems(m.items), { slot: m.slot, training: trainingToday() }); return ctx.toast(`Logged ${m.name}. ${fb[0].text}`); }
       case 'food-supp': { const l = n.suppLog[date] || [], id = el.dataset.id; n.suppLog[date] = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; save(); return ctx.render(); }
@@ -271,9 +272,9 @@ export function createFood(ctx) {
     const kind = el.dataset.food;
     if (ui.sheet?.kind === 'build' && kind === 'b-search') {
       ui.sheet.q = el.value; const root = el.closest('.modal, .sheet, body') || document;
-      root.querySelectorAll('.add-food').forEach(b => { const f = getFood(b.dataset.id); b.hidden = !(f && foodMatches(f, el.value)); });
+      root.querySelectorAll('.add-food').forEach(b => { const f = getFood(b.dataset.id); b.hidden = !(f && shown(f, el.value)); });
       root.querySelectorAll('.add-group').forEach(g => { g.hidden = !g.querySelector('.add-food:not([hidden])'); });
-      const none = !FOODS.some(f => foodMatches(f, el.value)), nm = root.querySelector('#fb-nomatch');
+      const none = !FOODS.some(f => shown(f, el.value)), nm = root.querySelector('#fb-nomatch');
       if (nm) { nm.hidden = !none; const t = nm.querySelector('#fb-nomatch-text'); if (t) t.textContent = el.value.trim() ? `No match for "${el.value.trim()}".` : ''; const b = nm.querySelector('[data-name]'); if (b) b.dataset.name = el.value.trim(); }
       return;
     }

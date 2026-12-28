@@ -102,8 +102,8 @@ export function withWarmups(exercises) {
     return { ...e, warmups: sets.map(s => ({ ...s, done: false })) };
   });
 }
-// Fixed weekly plan (0 = Sunday … 6 = Saturday, Europe/Oslo): Mon Pull, Tue Push, Thu Legs, Sat Chest + Arms.
-export const WEEK_PLAN = { 1: 'pull', 2: 'push', 4: 'legs', 6: 'focus' };
+// Fixed weekly plan (0 = Sunday … 6 = Saturday, Europe/Oslo): Mon Push, Tue Pull, Thu Legs, Sat Chest + Arms.
+export const WEEK_PLAN = { 1: 'push', 2: 'pull', 4: 'legs', 6: 'focus' };
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const osloWeekday = (now = new Date()) => new Date(`${osloToday(now)}T12:00:00Z`).getUTCDay();
 // Today's planned workout if it isn't logged yet, otherwise the next planned day.

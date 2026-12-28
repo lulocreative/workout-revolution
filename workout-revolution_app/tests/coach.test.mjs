@@ -45,13 +45,13 @@ test('one warm-up set at ~60% rounded down to the machine step',()=>{assert.deep
 test('only the first big lift of each muscle group gets warm-ups',()=>{const ex=(id,groups,w)=>({id,groups,increment:2.5,targetSets:[{weight:w}]});const r=withWarmups([ex('incline-db','chest',20),ex('cable-fly','chest',10),ex('flat-db','chest',17.5),ex('lateral-cable','shoulders',4.5)]);assert.equal(r[0].warmups.length,1);assert.equal(r[1].warmups.length,0);assert.equal(r[2].warmups.length,0);assert.equal(r[3].warmups.length,0)});
 test('warm-ups never count as working sets',()=>{const s={exercises:[{exerciseId:'x',warmups:[{weight:10,reps:10}],sets:[{weight:20,reps:8}]}]};assert.equal(buildSummary(s).sets,1)});
 import {plannedWorkout} from '../lib/coach.js';
-test('weekly plan: Mon Pull, Tue Push, Thu Legs, Sat Chest + Arms',()=>{const at=d=>new Date(`${d}T09:00:00Z`);
- assert.equal(plannedWorkout([],at('2026-11-23')).type,'pull');   // Monday
- assert.equal(plannedWorkout([],at('2026-11-24')).type,'push');   // Tuesday
+test('weekly plan: Mon Push, Tue Pull, Thu Legs, Sat Chest + Arms',()=>{const at=d=>new Date(`${d}T09:00:00Z`);
+ assert.equal(plannedWorkout([],at('2026-11-23')).type,'push');   // Monday
+ assert.equal(plannedWorkout([],at('2026-11-24')).type,'pull');   // Tuesday
  const wed=plannedWorkout([],at('2026-11-25'));assert.equal(wed.type,'legs');assert.equal(wed.restToday,true);assert.equal(wed.when,'tomorrow');
  assert.equal(plannedWorkout([],at('2026-11-28')).type,'focus');  // Saturday
- assert.equal(plannedWorkout([],at('2026-11-29')).type,'pull');   // Sunday -> Monday
- assert.equal(plannedWorkout([{date:'2026-11-24',type:'push'}],at('2026-11-24')).type,'legs')}); // Tuesday done -> Thursday
+ assert.equal(plannedWorkout([],at('2026-11-29')).type,'push');   // Sunday -> Monday
+ assert.equal(plannedWorkout([{date:'2026-11-24',type:'pull'}],at('2026-11-24')).type,'legs')}); // Tuesday done -> Thursday
 import {areaVolume} from '../lib/coach.js';
 test('focus areas: planned weekly sets from the plan, done = sets logged since Monday',()=>{const v=areaVolume(PROGRAM,['pull','push','legs','focus'],[{date:'2026-11-23',exercises:[{exerciseId:'lat-pd',sets:[{weight:60,reps:10},{weight:60,reps:10}]},{exerciseId:'hammer-db',sets:[{weight:14,reps:10}]}]},{date:'2026-11-20',exercises:[{exerciseId:'incline-db',sets:[{weight:22.5,reps:8}]}]}],new Date('2026-11-25T10:00:00Z'));const by=Object.fromEntries(v.map(a=>[a.key,a]));
  assert.equal(by.chest.planned,10);assert.equal(by.arms.planned,12);assert.equal(by.back.planned,11);assert.equal(by.legs.planned,12);

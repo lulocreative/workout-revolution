@@ -12,8 +12,8 @@ const APP = 'https://lulocreative.github.io/workout-revolution/';
 
 // First occurrence of each weekday in the week of 23 Nov 2026; the weekly rule repeats it.
 const days = [
-  { day: 'MO', date: '20261123', title: 'Pull day 💪', text: 'Back, biceps, traps. Beat last week’s lat pulldown by one clean rep.' },
-  { day: 'TU', date: '20261124', title: 'Push day 🔥', text: 'Chest first, control the lowering. One more clean rep than last time.' },
+  { day: 'MO', date: '20261123', title: 'Push day 🔥', text: 'Chest first, control the lowering. One more clean rep than last time.' },
+  { day: 'TU', date: '20261124', title: 'Pull day 💪', text: 'Back, biceps, traps. Beat last week’s lat pulldown by one clean rep.' },
   { day: 'TH', date: '20261126', title: 'Legs day 🦵', text: 'Keep them strong: leg press, curls, calves. Smooth reps, no grinding.' },
   { day: 'SA', date: '20261128', title: 'Chest + Arms 💥', text: 'Short and focused: the second hit your chest and arms need to grow.' }
 ];

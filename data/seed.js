@@ -268,7 +268,10 @@ export const PROGRAM = {
     ],
     "cue": "Pull elbows down toward ribs; avoid leaning back excessively.",
     "why": "75 kg top load reported 17 Nov; rep count not verified.",
-    "groups": "back"
+    "groups": "back",
+    "warmup": {
+     "weight": 50
+    }
    },
    {
     "id": "seated-row",
@@ -1416,7 +1419,10 @@ export const PROGRAM = {
     ],
     "cue": "Pull elbows down toward ribs; avoid leaning back excessively.",
     "why": "75 kg top load reported 17 Nov; rep count not verified.",
-    "groups": "back"
+    "groups": "back",
+    "warmup": {
+     "weight": 50
+    }
    },
    {
     "id": "seated-row",

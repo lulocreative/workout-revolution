@@ -41,17 +41,19 @@ export function recommend(exercise, history, opts = {}) {
   const top = Math.max(...prescribed.map(s=>Number(s.repMax ?? s.reps ?? 12)));
   // Historic partial logs are evidence for reference weight, never evidence that all sets passed.
   const complete = previous.source === 'recorded' && completed.length >= plannedCount && plannedCount > 0;
-  const allTop = complete && completed.every((s,i) => Number(s.reps) >= Number(prescribed[Math.min(i,prescribed.length-1)].repMax ?? top) && s.rir != null && Number(s.rir) >= 1);
+  const allTop = complete && completed.every((s,i) => Number(s.reps) >= Number(prescribed[Math.min(i,prescribed.length-1)].repMax ?? top) && s.rir != null && Number(s.rir) >= Math.min(1, Number(prescribed[Math.min(i,prescribed.length-1)].rir ?? 1)));
   if (hadIssue) return {action:'review',title:'Hold and check technique',reason:'The previous exposure included discomfort, dizziness or a form flag. Do not progress until the issue is resolved.',sets:prescribed.map(s=>({...s,weight:reference})),evidence};
   const lowEnergy = readiness && (readiness.energy <= 5 || (readiness.sleepHours != null && readiness.sleepHours < 6));
-  if (lowEnergy) return {action:'lighter',title:'Reduced-load day',reason:'Readiness is below normal. Aim for good reps at a lighter load and reduce the final set if needed.', sets:prescribed.map(s=>({...s,weight:roundTo((reference||s.weight)*0.9,exercise.increment||2.5)})).slice(0,Math.max(1,prescribed.length-1)),evidence};
-  if (allTop) return {action:'increase',title:'Add the smallest increment',reason:'All required sets reached the top of their rep range on the same machine with at least 1 rep in reserve.',sets:prescribed.map(s=>({...s,weight:roundTo(Number(s.weight)+increment,increment)})),evidence};
+  if (lowEnergy) return {action:'lighter',title:'Reduced-load day',reason:'Readiness is below normal. Aim for good reps at a lighter load and reduce the final set if needed.', sets:prescribed.map(s=>({...s,rir:Math.max(2,Number(s.rir??2)),weight:roundTo((reference||s.weight)*0.9,exercise.increment||2.5)})).slice(0,Math.max(1,prescribed.length-1)),evidence};
+  if (allTop) return {action:'increase',title:'Add the smallest increment',reason:'All required sets reached the top of their rep range on the same machine, stopping no closer to failure than planned (a planned to-failure last set on an isolation lift counts).',sets:prescribed.map(s=>({...s,weight:roundTo(Number(s.weight)+increment,increment)})),evidence};
   const recentFull = comparableHistory(history, exercise.id, exercise.machineId, before).filter(e=>e.source==='recorded' && actualSets(e.sets).length >= prescribed.length && !e.formIssue && !e.dizziness && !e.pain).slice(0,3);
   if(recentFull.length===3){const signatures=recentFull.map(e=>actualSets(e.sets).slice(0,prescribed.length).map(s=>[Number(s.weight),Number(s.reps)]));const sameWeights=signatures.every(sig=>sig.every((pair,i)=>pair[0]===signatures[0][i][0]));const reps=signatures.map(sig=>sig.reduce((a,pair)=>a+pair[1],0));if(sameWeights && Math.max(...reps)-Math.min(...reps)<=1)return {action:'plateau',title:'Three similar exposures stalled',reason:'Three complete exposures on the same machine show no meaningful rep progress. Review recovery, sleep, technique and load before changing the exercise.',sets:prescribed,evidence};}
 
   // Don't auto-increase just because one partial or one good top set exists.
   return {action:'reps',title:'Build reps before load',reason:complete?'Last session did not clear the entire prescribed rep range. Keep the load and aim for one clean rep more.':'The available log is incomplete. Keep the programmed load and collect complete set data before changing it.',sets:prescribed,evidence};
 }
+// Plain-language effort for a set's RIR target: 0 = to failure (clean reps only), 1 = one rep short, 2 = two short.
+export const effortText = (rir) => rir == null ? '' : Number(rir) <= 0 ? 'To failure' : Number(rir) === 1 ? '1 rep short' : `${Number(rir)} reps short`;
 export function readinessDecision(x, recent = []) {
   if (x.dizzy || x.faint || x.pain || Number(x.energy) <= 2) return {level:'stop',label:'Pause training',reason:'Active pain, dizziness or near-fainting is a stop signal. Do not train through it.'};
   if (Number(x.energy) <= 5 || (x.sleepHours != null && x.sleepHours !== '' && Number(x.sleepHours)<6) || x.unusualFatigue) return {level:'modified',label:'Reduced session',reason:'Poor recovery suggests reducing the load and/or set count, not forcing a fourth workout.'};

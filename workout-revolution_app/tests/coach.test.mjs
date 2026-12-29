@@ -85,3 +85,14 @@ test('leg press gets one disc-friendly warm-up', async () => {
   assert.deepEqual(warmupSets(220, 10, 'leg-press'), [{ weight: 100, reps: 8 }]);
   assert.equal(warmupSets(30, 2.5, 'incline-db').length, 1);
 });
+
+import {effortText} from '../lib/coach.js';
+test('effort wording: 0 = to failure, 1 = one rep short, 2 = two short',()=>{assert.equal(effortText(0),'To failure');assert.equal(effortText(1),'1 rep short');assert.equal(effortText(2),'2 reps short');assert.equal(effortText(null),'')});
+test('a planned to-failure last set (RIR 0) still allows adding load, an unplanned RIR 0 does not',()=>{
+ const ex=(r2)=>({id:'t',machineId:'m',increment:2,sets:[{weight:10,repMin:10,repMax:12,rir:1,rest:90},{weight:10,repMin:10,repMax:12,rir:r2,rest:90}]});
+ const hist=(rirs)=>[{date:'2026-11-01',source:'recorded',exercises:[{exerciseId:'t',machineId:'m',plannedSets:2,sets:rirs.map(r=>({weight:10,reps:12,rir:r}))}]}];
+ assert.equal(recommend(ex(0),hist([1,0]),{before:'2026-12-01'}).action,'increase');
+ assert.notEqual(recommend(ex(1),hist([1,0]),{before:'2026-12-01'}).action,'increase')});
+test('low-energy days move every set to at least 2 reps short',()=>{const e={id:'t',machineId:'m',increment:2,sets:[{weight:10,repMin:10,repMax:12,rir:1,rest:90},{weight:10,repMin:10,repMax:12,rir:0,rest:90}]};
+ const h=[{date:'2026-11-01',source:'recorded',exercises:[{exerciseId:'t',machineId:'m',plannedSets:2,sets:[{weight:10,reps:10,rir:1},{weight:10,reps:9,rir:0}]}]}];
+ const r=recommend(e,h,{before:'2026-12-01',readiness:{energy:4}});assert.equal(r.action,'lighter');assert.ok(r.sets.every(s=>s.rir>=2))});

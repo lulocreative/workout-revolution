@@ -13,9 +13,11 @@ Build an athlete-specific training app. The owner wants independent, evidence-ba
 5. The owner dislikes RDLs due to previous dizziness. Do not insert them by default. Active dizziness, pain or near-fainting should stop the workout flow and advise appropriate assessment, not a guaranteed safe adaptation.
 6. Prefer rep progression first. Increase load only when all required comparable work sets clear their upper target with enough RIR and no issue flags. When three comparable exposures stall, recommend review rather than automatic movement swaps.
 7. Follow the owner's weekly plan (set 24 Nov 2026): Monday Push, Tuesday Pull, Wednesday rest, Thursday Legs, Friday rest, Saturday Chest + Arms (the `focus` session), Sunday rest. The app suggests today's planned workout, or the next planned day on rest days (`plannedWorkout` in lib/coach.js). Don't add extra sessions on top of this plan without the owner asking.
-8. When changing sets, loads or exercises, show a clear rationale with measurable reason. Log voluntary plan edits in `changeLog`.
-9. Do not infer physique changes from 107 SATS visits. Only seven detailed historical entries are available from conversation; SATS screenshot supplies aggregates only.
-10. Workout UI is thumb-friendly and exercise-by-exercise. Show the current set and its exact target. Do not bury the rest time or RIR.
+8. Effort rule (owner-confirmed 29 Dec 2026): big lifts (presses, rows, leg press) stop 1–2 reps short. Isolation lifts (curls, raises, extensions) stop 1 rep short and the last set may go to failure with clean form (RIR 0 target). The incline curl never goes to failure. Tired, low-energy or dizzy-prone days stay 2 reps short, no failure. A planned RIR 0 last set still counts for progression.
+9. Pull-day curls are spider, incline, hammer. Preacher replaces the incline on easy days; the experimental 3/7 curl (3-4-5-6-7 reps, 15 s gaps, 150 s between rounds) replaces the spider only when the owner picks it at the start. It keeps its own history and is never compared with normal curls.
+10. When changing sets, loads or exercises, show a clear rationale with measurable reason. Log voluntary plan edits in `changeLog`.
+11. Do not infer physique changes from 107 SATS visits. Only seven detailed historical entries are available from conversation; SATS screenshot supplies aggregates only.
+12. Workout UI is thumb-friendly and exercise-by-exercise. Show the current set and its exact target. Do not bury the rest time or RIR.
 
 ## Current seed and source precedence
 

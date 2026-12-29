@@ -117,7 +117,7 @@ export const TECHNIQUE = {
   'preacher-db': {
     videoId: 'rqfcNmxJQ7k', videoBy: 'Hunter Labrada',
     target: 'Biceps (short head, shortened position)',
-    setup: ['Sit on a normal chair (not the machine seat) and set the chair height so the back of your upper arm rests flat on the pad.', 'Armpit snug against the top of the pad.'],
+    setup: ['Sit on the adjustable bench you use for the incline curl (not the machine seat) and set it so the back of your upper arm rests flat on the pad.', 'Armpit snug against the top of the pad.'],
     steps: ['Curl the dumbbell up while the upper arm stays on the pad.', 'Squeeze at the top without letting the elbow lift.', 'Lower slowly, stopping just short of fully locking the elbow.'],
     mistakes: ['Dropping fast into a locked elbow; this strains the joint.', 'Lifting the elbow off the pad.', 'Shrugging the shoulder forward.'],
     breathing: 'Exhale on the curl, inhale on the way down.',

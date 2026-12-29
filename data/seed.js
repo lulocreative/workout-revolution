@@ -491,7 +491,7 @@ export const PROGRAM = {
     "id": "preacher-db",
     "name": "Preacher dumbbell curl",
     "machineId": "preacher-db-bench",
-    "machine": "Preacher pad · you sit on a normal chair, not the machine seat",
+    "machine": "Preacher pad · you sit on the adjustable bench (same one as the incline curl), not the machine seat",
     "unit": "per hand",
     "increment": 2,
     "sets": [
@@ -511,7 +511,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
-    "why": "Trial introduced; start conservative. Set up with a regular chair instead of the machine seat (owner setup, 29 Dec 2026).",
+    "why": "Trial introduced; start conservative. Set up sitting on the adjustable bench, the same one used for the incline curl, instead of the machine seat (owner setup, 29 Dec 2026).",
     "groups": "biceps",
     "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true
@@ -1037,7 +1037,7 @@ export const PROGRAM = {
     "id": "preacher-db",
     "name": "Preacher dumbbell curl",
     "machineId": "preacher-db-bench",
-    "machine": "Preacher pad · you sit on a normal chair, not the machine seat",
+    "machine": "Preacher pad · you sit on the adjustable bench (same one as the incline curl), not the machine seat",
     "unit": "per hand",
     "increment": 2,
     "sets": [
@@ -1057,7 +1057,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
-    "why": "Trial introduced; start conservative. Set up with a regular chair instead of the machine seat (owner setup, 29 Dec 2026).",
+    "why": "Trial introduced; start conservative. Set up sitting on the adjustable bench, the same one used for the incline curl, instead of the machine seat (owner setup, 29 Dec 2026).",
     "groups": "biceps",
     "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true
@@ -1249,7 +1249,7 @@ export const PROGRAM = {
     "id": "preacher-db",
     "name": "Preacher dumbbell curl",
     "machineId": "preacher-db-bench",
-    "machine": "Preacher pad · you sit on a normal chair, not the machine seat",
+    "machine": "Preacher pad · you sit on the adjustable bench (same one as the incline curl), not the machine seat",
     "unit": "per hand",
     "increment": 2,
     "sets": [
@@ -1269,7 +1269,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
-    "why": "Trial introduced; start conservative. Set up with a regular chair instead of the machine seat (owner setup, 29 Dec 2026).",
+    "why": "Trial introduced; start conservative. Set up sitting on the adjustable bench, the same one used for the incline curl, instead of the machine seat (owner setup, 29 Dec 2026).",
     "groups": "biceps",
     "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true
@@ -1449,7 +1449,7 @@ export const PROGRAM = {
     "id": "preacher-db",
     "name": "Preacher dumbbell curl",
     "machineId": "preacher-db-bench",
-    "machine": "Preacher pad · you sit on a normal chair, not the machine seat",
+    "machine": "Preacher pad · you sit on the adjustable bench (same one as the incline curl), not the machine seat",
     "unit": "per hand",
     "increment": 2,
     "sets": [
@@ -1469,7 +1469,7 @@ export const PROGRAM = {
      }
     ],
     "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
-    "why": "Trial introduced; start conservative. Set up with a regular chair instead of the machine seat (owner setup, 29 Dec 2026).",
+    "why": "Trial introduced; start conservative. Set up sitting on the adjustable bench, the same one used for the incline curl, instead of the machine seat (owner setup, 29 Dec 2026).",
     "groups": "biceps",
     "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true

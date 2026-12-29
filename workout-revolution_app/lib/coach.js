@@ -78,29 +78,30 @@ export function sessionsThisWeek(sessions = [], now = new Date()) {
   const monday = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
   return sessions.filter(s => s.date && s.date >= monday && s.date <= today).length;
 }
-// One quick warm-up set before the first heavy lift of a muscle group: ~60% x8 of the first
-// working weight, rounded DOWN to the machine's increment. Warm-ups never count as working sets or progression.
+// One quick warm-up set before the first heavy lift of a muscle group: about 75% x 6 of the first working
+// weight, counted DOWN from the working weight in the machine's own steps (so it is always a real setting).
+// A weight the owner chose (remembered, or set on the exercise) wins. Warm-ups never count as working sets.
 export const WARMUP_LIFTS = new Set(['incline-db', 'flat-db', 'lat-pd', 'seated-row', 'leg-press']);
-// Plate-loaded lifts get fewer, coarser warm-ups so there is less disc swapping.
-export const WARMUP_SCHEMES = { 'leg-press': { steps: [[0.5, 8]], round: 20 } };
-export function warmupSets(workWeight, increment = 2.5, id = null) {
+export const WARMUP_PCT = 0.75, WARMUP_REPS = 6;
+// Plate-loaded lifts use coarser steps so there is less disc swapping.
+export const WARMUP_SCHEMES = { 'leg-press': { round: 20 } };
+export function warmupSets(workWeight, increment = 2.5, id = null, pref = null) {
   const w = Number(workWeight), scheme = WARMUP_SCHEMES[id];
-  const inc = scheme?.round || Number(increment) || 2.5;
   if (!Number.isFinite(w) || w <= 0) return [];
-  const out = [];
-  for (const [pct, reps] of scheme?.steps || [[0.6, 8]]) {
-    const kg = Math.floor((w * pct) / inc + 1e-9) * inc;
-    const weight = Math.round(kg * 100) / 100;
-    if (weight > 0 && weight < w && !out.some(s => s.weight === weight)) out.push({ weight, reps });
-  }
-  return out;
+  const p = Number(pref?.weight);
+  if (Number.isFinite(p) && p > 0 && p < w) return [{ weight: Math.round(p * 100) / 100, reps: Number(pref.reps) > 0 ? Number(pref.reps) : WARMUP_REPS }];
+  const step = scheme?.round || Number(increment) || 2.5;
+  let x = w - Math.round((w - w * WARMUP_PCT) / step) * step;
+  if (x >= w) x = w - step;
+  const weight = Math.round(x * 100) / 100;
+  return weight > 0 && weight < w ? [{ weight, reps: WARMUP_REPS }] : [];
 }
 // Adds warm-ups to the first eligible lift of each muscle group in a session.
-export function withWarmups(exercises) {
+export function withWarmups(exercises, prefs = {}) {
   const seen = new Set();
   return exercises.map(e => {
     const first = !seen.has(e.groups); seen.add(e.groups);
-    const sets = first && WARMUP_LIFTS.has(e.id) ? warmupSets(e.targetSets?.[0]?.weight ?? e.sets?.[0]?.weight, e.increment, e.id) : [];
+    const sets = first && WARMUP_LIFTS.has(e.id) ? warmupSets(e.targetSets?.[0]?.weight ?? e.sets?.[0]?.weight, e.increment, e.id, prefs?.[e.id] || e.warmup || null) : [];
     return { ...e, warmups: sets.map(s => ({ ...s, done: false })) };
   });
 }

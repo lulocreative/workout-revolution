@@ -782,8 +782,8 @@ export const PROGRAM = {
  },
  "focus": {
   "label": "Chest + Arms",
-  "short": "Second stimulus for chest, arms, forearms",
-  "duration": "35–45 min",
+  "short": "Second stimulus for chest, shoulders, arms, forearms",
+  "duration": "45–55 min",
   "accent": "SATURDAY · SECOND STIMULUS",
   "exercises": [
    {
@@ -814,32 +814,40 @@ export const PROGRAM = {
     "groups": "chest"
    },
    {
-    "id": "ez-curl",
-    "name": "Cable EZ-bar curl",
-    "machineId": "ez-cable",
-    "machine": "Low cable · EZ bar",
-    "unit": "stack total",
-    "increment": 2.5,
+    "id": "shoulder-press-db",
+    "name": "Seated DB shoulder press",
+    "machineId": "db-shoulder-press",
+    "machine": "Adjustable bench · back support nearly upright",
+    "unit": "per hand",
+    "increment": 2,
     "sets": [
      {
-      "weight": 25,
-      "repMin": 10,
-      "repMax": 12,
-      "rir": 1,
-      "rest": 90
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 120
      },
      {
-      "weight": 25,
-      "repMin": 10,
-      "repMax": 12,
-      "rir": 0,
-      "rest": 90
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 120
+     },
+     {
+      "weight": 14,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 1,
+      "rest": 120
      }
     ],
-    "cue": "Stand tall, exhale each curl.",
-    "why": "Keep this low volume after a previous pull day.",
-    "groups": "biceps",
-    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
+    "cue": "Back flat on the pad, press straight up and slightly in, do not lock the elbows hard. Exhale on the press.",
+    "why": "Added 29 Dec 2026: the plan had no vertical press. Provisional start weight; set your own baseline on the first session.",
+    "groups": "shoulders",
+    "breathCue": "Exhale on every press, never hold your breath at the top",
+    "provisional": true
    },
    {
     "id": "lateral-cable",
@@ -867,6 +875,34 @@ export const PROGRAM = {
     "cue": "Move through shoulders without shrugging.",
     "why": "Extra side delt work only when recovered.",
     "groups": "shoulders",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
+   },
+   {
+    "id": "ez-curl",
+    "name": "Cable EZ-bar curl",
+    "machineId": "ez-cable",
+    "machine": "Low cable · EZ bar",
+    "unit": "stack total",
+    "increment": 2.5,
+    "sets": [
+     {
+      "weight": 25,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 1,
+      "rest": 90
+     },
+     {
+      "weight": 25,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 0,
+      "rest": 90
+     }
+    ],
+    "cue": "Stand tall, exhale each curl.",
+    "why": "Keep this low volume after a previous pull day.",
+    "groups": "biceps",
     "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed"
    },
    {

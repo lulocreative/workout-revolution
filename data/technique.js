@@ -123,6 +123,24 @@ export const TECHNIQUE = {
     breathing: 'Exhale on the curl, inhale on the way down.',
     video: 'dumbbell preacher curl proper form'
   },
+  'spider-db': {
+    videoId: 'jFxs5x0cAX8', videoBy: 'Scott Herman Fitness',
+    target: 'Biceps (short head, constant tension)',
+    setup: ['Set an adjustable bench to about 30–45° and lie chest-down on it, chest and belly on the pad.', 'Let both arms hang straight down in front of you with a dumbbell in each hand.'],
+    steps: ['Curl both dumbbells up while the upper arms stay vertical and still.', 'Squeeze at the top for a moment, palms up.', 'Lower slowly to a full hang without bouncing.'],
+    mistakes: ['Swinging the upper arms backward to cheat the rep.', 'Starting too heavy; it is harder than it looks.', 'Jumping off the bench when finished; sit up slowly and breathe.'],
+    breathing: 'Exhale on the curl, inhale on the way down. Never hold your breath.',
+    video: 'spider curl dumbbell proper form'
+  },
+  'curl-37': {
+    videoId: 'jFxs5x0cAX8', videoBy: 'Scott Herman Fitness (spider curl setup)',
+    target: 'Biceps (3/7 method, experimental)',
+    setup: ['Use the spider or preacher bench with the same dumbbells for the whole sequence.', 'Pick a weight you could lift about 10–12 times. Do not change it between mini-sets.'],
+    steps: ['Do 3 reps, rest 15 s, 4 reps, rest 15 s, 5, 6, then 7 reps with 15 s gaps.', 'Rest 150 s, then repeat the whole 3-4-5-6-7 sequence once more.', 'Log each mini-set as its own set so the rest timer runs the 15 s gaps.'],
+    mistakes: ['Weight so light that the 7-rep mini-set feels easy; go heavier next time.', 'Weight so heavy that form breaks by the 5-rep mini-set.', 'Holding your breath; exhale on every rep and sit during the gaps.'],
+    breathing: 'Exhale on every curl and keep breathing through the 15 s gaps.',
+    video: '3/7 method biceps curl'
+  },
   'hammer-db': {
     videoId: 'FNvndC4Ov04', videoBy: 'Physique Development',
     target: 'Brachialis, forearms, biceps',

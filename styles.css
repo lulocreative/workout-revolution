@@ -78,7 +78,7 @@ button.set-row.warm{width:100%;background:#fafbf7;border:0;border-top:1px solid 
 .set-row.warm-summary{background:#fafbf7}.set-row.warm-summary .set-val{font-size:14px;color:#5c6a60}
 .set-row{grid-template-columns:34px 76px minmax(0,1fr) auto}.set-label{white-space:nowrap}@media(max-width:720px){.set-row{grid-template-columns:30px 70px minmax(0,1fr) auto}}
 /* Big, glanceable target for the current set: weight · reps · RIR together */
-.target-strip{display:grid;grid-template-columns:1.2fr 1fr .8fr;margin-top:12px;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden}.target-strip>div{padding:10px 12px;display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.12)}.target-strip>div:first-child{border-left:0}.target-strip span{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#aebcb1}.target-strip b{font-size:26px;font-weight:850;letter-spacing:-.04em;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
+.target-strip{display:grid;grid-template-columns:.8fr 1fr 1.1fr;margin-top:12px;background:var(--ink);color:#fff;border-radius:14px;overflow:hidden}.target-strip>div{padding:10px 12px;display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.12)}.target-strip>div:first-child{border-left:0}.target-strip span{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#aebcb1}.target-strip b{font-size:26px;font-weight:850;letter-spacing:-.04em;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
 @media(max-width:370px){.target-strip b{font-size:22px}}
 /* Per-set comments */
 .set-comment{margin-top:14px}.set-comment input{font-size:15px!important;font-weight:500!important;min-height:46px}
@@ -262,3 +262,6 @@ button.set-row.warm.now{background:#fffdf5;box-shadow:inset 3px 0 0 #e0b44c}butt
 .review-nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0;padding:14px 16px;border-radius:16px;background:#eef7dc;border:1px solid #cfe5a3}.review-nudge p{margin:2px 0 0;font-size:13px;color:#3d4a41}.review-nudge strong{font-size:15px}
 @media(min-width:900px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid .rv-hero,.review-grid .rv-next{grid-column:1/-1}}
 .add-food[hidden],.add-group[hidden],#fb-nomatch[hidden]{display:none}
+.effort-note{margin:8px 2px 0}
+.target-strip b{white-space:nowrap}
+@media(max-width:430px){.target-strip b{font-size:25px}}

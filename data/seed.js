@@ -114,14 +114,7 @@ export const PROGRAM = {
       "weight": 5,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
-      "rest": 75
-     },
-     {
-      "weight": 5,
-      "repMin": 12,
-      "repMax": 15,
-      "rir": 2,
+      "rir": 1,
       "rest": 75
      },
      {
@@ -129,6 +122,13 @@ export const PROGRAM = {
       "repMin": 12,
       "repMax": 15,
       "rir": 1,
+      "rest": 75
+     },
+     {
+      "weight": 5,
+      "repMin": 12,
+      "repMax": 15,
+      "rir": 0,
       "rest": 75
      }
     ],
@@ -156,14 +156,14 @@ export const PROGRAM = {
       "weight": 28,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 28,
       "repMin": 10,
       "repMax": 12,
-      "rir": 1,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -183,14 +183,14 @@ export const PROGRAM = {
       "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -212,14 +212,14 @@ export const PROGRAM = {
       "weight": 25,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 25,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -374,6 +374,35 @@ export const PROGRAM = {
     "provisional": true
    },
    {
+    "id": "spider-db",
+    "name": "Spider DB curl",
+    "machineId": "spider-bench",
+    "machine": "Incline bench 30–45° · chest on the pad, arms hanging",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 6,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 1,
+      "rest": 90
+     },
+     {
+      "weight": 6,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 0,
+      "rest": 90
+     }
+    ],
+    "cue": "Chest on the pad, upper arms hang straight down; curl without swinging and lower slowly.",
+    "why": "Replaces the preacher curl as the main short-head curl. Start light (about 60–75% of your preacher weight) until the baseline is confirmed.",
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · sit upright 10 s before standing up",
+    "provisional": true
+   },
+   {
     "id": "incline-curl",
     "name": "Incline DB curl",
     "machineId": "incline-curl-bench",
@@ -385,14 +414,14 @@ export const PROGRAM = {
       "weight": 10,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 10,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      }
     ],
@@ -400,35 +429,6 @@ export const PROGRAM = {
     "why": "Trial introduced to compare arm positions; not yet a confirmed personal baseline.",
     "groups": "biceps",
     "breathCue": "Exhale on every rep, never hold your breath · sit upright 10 s before standing up",
-    "provisional": true
-   },
-   {
-    "id": "preacher-db",
-    "name": "Preacher dumbbell curl",
-    "machineId": "preacher-db-bench",
-    "machine": "Supported upper arm on preacher / incline bench",
-    "unit": "per hand",
-    "increment": 2,
-    "sets": [
-     {
-      "weight": 8,
-      "repMin": 10,
-      "repMax": 12,
-      "rir": 2,
-      "rest": 90
-     },
-     {
-      "weight": 8,
-      "repMin": 10,
-      "repMax": 12,
-      "rir": 2,
-      "rest": 90
-     }
-    ],
-    "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
-    "why": "Trial introduced; start conservative.",
-    "groups": "biceps",
-    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
     "provisional": true
    },
    {
@@ -443,14 +443,14 @@ export const PROGRAM = {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -470,20 +470,137 @@ export const PROGRAM = {
       "weight": 23,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 1,
       "rest": 75
      },
      {
       "weight": 23,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 0,
       "rest": 75
      }
     ],
     "cue": "Wrists straight, pronated grip, controlled lowering.",
     "why": "Forearm emphasis; 23 kg reported in earlier sessions.",
     "groups": "forearms"
+   }
+  ],
+  "bonus": [
+   {
+    "id": "preacher-db",
+    "name": "Preacher dumbbell curl",
+    "machineId": "preacher-db-bench",
+    "machine": "Supported upper arm on preacher / incline bench",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 1,
+      "rest": 90
+     },
+     {
+      "weight": 8,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 0,
+      "rest": 90
+     }
+    ],
+    "cue": "Upper arm supported, lower slowly, avoid fully locking elbows.",
+    "why": "Trial introduced; start conservative.",
+    "groups": "biceps",
+    "breathCue": "Exhale on every rep, keep breathing · shoulders down and relaxed",
+    "provisional": true
+   },
+   {
+    "id": "curl-37",
+    "name": "3/7 curl",
+    "machineId": "curl-37-db",
+    "machine": "Spider or preacher bench · dumbbells · 15 s between mini-sets",
+    "unit": "per hand",
+    "increment": 2,
+    "sets": [
+     {
+      "weight": 8,
+      "repMin": 3,
+      "repMax": 3,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 4,
+      "repMax": 4,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 5,
+      "repMax": 5,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 6,
+      "repMax": 6,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 7,
+      "repMax": 7,
+      "rir": 2,
+      "rest": 150
+     },
+     {
+      "weight": 8,
+      "repMin": 3,
+      "repMax": 3,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 4,
+      "repMax": 4,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 5,
+      "repMax": 5,
+      "rir": 2,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 6,
+      "repMax": 6,
+      "rir": 1,
+      "rest": 15
+     },
+     {
+      "weight": 8,
+      "repMin": 7,
+      "repMax": 7,
+      "rir": 1,
+      "rest": 90
+     }
+    ],
+    "cue": "Same weight all the way: 3, 4, 5, 6, 7 reps with 15 s rests, then 150 s, then repeat. The last mini-set is hard but clean.",
+    "why": "Experimental method (Stragier 2019: 3/7 vs 8×6). Pick a weight you could do about 10–12 reps with. Own history, never compared with normal curls.",
+    "groups": "biceps",
+    "fixedReps": true,
+    "breathCue": "Exhale on every rep, never hold your breath · sit during the 15 s gaps",
+    "provisional": true
    }
   ]
  },
@@ -573,13 +690,6 @@ export const PROGRAM = {
       "weight": 45,
       "repMin": 10,
       "repMax": 12,
-      "rir": 3,
-      "rest": 90
-     },
-     {
-      "weight": 55,
-      "repMin": 10,
-      "repMax": 12,
       "rir": 2,
       "rest": 90
      },
@@ -587,7 +697,14 @@ export const PROGRAM = {
       "weight": 55,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
+      "rest": 90
+     },
+     {
+      "weight": 55,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -705,14 +822,14 @@ export const PROGRAM = {
       "weight": 25,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 25,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -733,14 +850,14 @@ export const PROGRAM = {
       "weight": 5,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 1,
       "rest": 75
      },
      {
       "weight": 5,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 0,
       "rest": 75
      }
     ],
@@ -761,14 +878,14 @@ export const PROGRAM = {
       "weight": 23,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 1,
       "rest": 75
      },
      {
       "weight": 23,
       "repMin": 12,
       "repMax": 15,
-      "rir": 2,
+      "rir": 0,
       "rest": 75
      }
     ],
@@ -865,14 +982,14 @@ export const PROGRAM = {
       "weight": 45,
       "repMin": 10,
       "repMax": 12,
-      "rir": 3,
+      "rir": 2,
       "rest": 90
      },
      {
       "weight": 55,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      }
     ],
@@ -928,14 +1045,14 @@ export const PROGRAM = {
       "weight": 8,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 8,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -957,14 +1074,14 @@ export const PROGRAM = {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -1061,13 +1178,6 @@ export const PROGRAM = {
       "weight": 45,
       "repMin": 10,
       "repMax": 12,
-      "rir": 3,
-      "rest": 90
-     },
-     {
-      "weight": 55,
-      "repMin": 10,
-      "repMax": 12,
       "rir": 2,
       "rest": 90
      },
@@ -1075,7 +1185,14 @@ export const PROGRAM = {
       "weight": 55,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
+      "rest": 90
+     },
+     {
+      "weight": 55,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -1140,14 +1257,14 @@ export const PROGRAM = {
       "weight": 8,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 8,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -1169,14 +1286,14 @@ export const PROGRAM = {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 14,
       "repMin": 8,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],
@@ -1203,7 +1320,7 @@ export const PROGRAM = {
       "weight": 28,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      }
     ],
@@ -1223,14 +1340,14 @@ export const PROGRAM = {
       "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 1,
       "rest": 90
      },
      {
       "weight": 17.5,
       "repMin": 10,
       "repMax": 12,
-      "rir": 2,
+      "rir": 0,
       "rest": 90
      }
     ],

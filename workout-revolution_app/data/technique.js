@@ -141,6 +141,15 @@ export const TECHNIQUE = {
     breathing: 'Exhale on every curl and keep breathing through the 15 s gaps.',
     video: '3/7 method biceps curl'
   },
+  'shoulder-press-db': {
+    videoId: 'qEwKCR5JCog', videoBy: 'Scott Herman Fitness',
+    target: 'Shoulders (front and side delts), triceps',
+    setup: ['Set an adjustable bench with the backrest nearly upright (about 80°) and sit with your whole back against the pad, feet flat on the floor.', 'Hold a dumbbell in each hand at shoulder height, elbows just below the wrists.'],
+    steps: ['Press the dumbbells straight up and slightly together until your arms are almost straight.', 'Pause for a moment without locking the elbows hard.', 'Lower slowly back to shoulder height under control.'],
+    mistakes: ['Arching the lower back to push the weight up.', 'Elbows flaring straight out to the sides; keep them slightly in front.', 'Holding your breath at the top; exhale on the press.'],
+    breathing: 'Exhale on the press, inhale on the way down.',
+    video: 'seated dumbbell shoulder press proper form'
+  },
   'hammer-db': {
     videoId: 'FNvndC4Ov04', videoBy: 'Physique Development',
     target: 'Brachialis, forearms, biceps',

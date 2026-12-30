@@ -266,7 +266,7 @@ export const PROGRAM = {
       "rest": 180
      }
     ],
-    "cue": "Pull elbows down toward ribs; avoid leaning back excessively.",
+    "cue": "Medium grip, palms toward you or neutral. Drive elbows down and in toward the ribs; avoid leaning back.",
     "why": "75 kg top load reported 17 Nov; rep count not verified.",
     "groups": "back",
     "warmup": {
@@ -303,7 +303,7 @@ export const PROGRAM = {
       "rest": 150
      }
     ],
-    "cue": "Keep chest lifted; avoid throwing torso backward. Lower back still: no rocking.",
+    "cue": "V-handle. Stretch forward, pull elbows along the ribs, squeeze and pause 1 s. Chest lifted; no rocking or throwing the torso back.",
     "why": "75 kg first set felt heavy twice with lower-back strain (23 & 30 Nov); reset to 66 kg × 8–10. Move to 73 once all three sets reach 10.",
     "groups": "back"
    },
@@ -1453,7 +1453,7 @@ export const PROGRAM = {
       "rest": 150
      }
     ],
-    "cue": "Pull elbows down toward ribs; avoid leaning back excessively.",
+    "cue": "Medium grip, palms toward you or neutral. Drive elbows down and in toward the ribs; avoid leaning back.",
     "why": "75 kg top load reported 17 Nov; rep count not verified.",
     "groups": "back",
     "warmup": {
@@ -1483,7 +1483,7 @@ export const PROGRAM = {
       "rest": 150
      }
     ],
-    "cue": "Keep chest lifted; avoid throwing torso backward. Lower back still: no rocking.",
+    "cue": "V-handle. Stretch forward, pull elbows along the ribs, squeeze and pause 1 s. Chest lifted; no rocking or throwing the torso back.",
     "why": "75 kg first set felt heavy twice with lower-back strain (23 & 30 Nov); reset to 66 kg × 8–10. Move to 73 once all three sets reach 10.",
     "groups": "back"
    },

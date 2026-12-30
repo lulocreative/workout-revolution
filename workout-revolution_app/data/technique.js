@@ -71,18 +71,18 @@ export const TECHNIQUE = {
   'lat-pd': {
     videoId: 'SALxEARiMkw', videoBy: 'ATHLEAN-X',
     target: 'Lats, upper back, biceps',
-    setup: ['Adjust the thigh pad so your legs are locked in.', 'Take a grip slightly wider than shoulders.', 'Sit tall with a small lean back (about 10–15°).'],
+    setup: ['Adjust the thigh pad so your legs are locked in.', 'Grip: medium width, palms facing you (close reverse) or neutral handles. This works the lower lats under the armpit best. Wide overhand is an optional swap, not the default.', 'Sit tall with a small lean back (about 10–15°).'],
     steps: ['Start the rep by pulling the shoulder blades down.', 'Drive the elbows down toward your ribs, bringing the bar to the upper chest.', 'Pause briefly, then let the bar rise slowly until the arms are straight and the lats stretch.'],
     mistakes: ['Leaning far back and turning it into a row.', 'Pulling with the hands and biceps instead of the elbows.', 'Pulling the bar behind the neck.'],
     breathing: 'Exhale as you pull down, inhale as the bar rises.',
-    note: 'Your gym has two pulldown machines with different stacks. Log the one you used; the app keeps them separate.',
+    note: 'Your gym has two pulldown machines with different stacks. Log the one you used; the app keeps them separate. Keep the same grip for at least 4 weeks so your numbers stay comparable; a new grip is a new baseline.',
     video: 'lat pulldown proper form'
   },
   'seated-row': {
     videoId: '7BkgqzC6WsM', videoBy: 'Colossus Fitness',
     target: 'Mid back, lats, rear delts',
-    setup: ['Sit with feet on the platform and knees slightly bent.', 'Grab the neutral handle with a tall chest and straight back.'],
-    steps: ['Pull the handle toward your lower ribs, driving the elbows back past the torso.', 'Squeeze the shoulder blades together at the end.', 'Return slowly, letting the shoulder blades move forward without rounding the lower back.'],
+    setup: ['Sit with feet on the platform and knees slightly bent.', 'Grab the V-handle (neutral) with a tall chest and straight back.'],
+    steps: ['Start with the shoulder blades stretched forward (free, not locked) so the lats lengthen.', 'Pull the handle toward your lower belly, driving the elbows back along your ribs, past the torso.', 'Squeeze the shoulder blades together and pause 1 second.', 'Return slowly, letting the shoulder blades open again without rounding the lower back.'],
     mistakes: ['Throwing the torso backward to move the weight.', 'Shrugging the shoulders up toward the ears.', 'Rounding the lower back on the return.'],
     breathing: 'Exhale as you pull, inhale as the handle goes forward.',
     video: 'seated cable row proper form'

@@ -622,14 +622,14 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 250,
+      "weight": 220,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 250,
+      "weight": 240,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -643,8 +643,8 @@ export const PROGRAM = {
       "rest": 180
      }
     ],
-    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard. Breathe out on the push.",
+    "why": "Ramp set by the owner on 2 Jan 2027: 220, 240, 250 (last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6). Build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -1007,14 +1007,14 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 250,
+      "weight": 220,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 250,
+      "weight": 240,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -1028,8 +1028,8 @@ export const PROGRAM = {
       "rest": 180
      }
     ],
-    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard. Breathe out on the push.",
+    "why": "Ramp set by the owner on 2 Jan 2027: 220, 240, 250 (last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6). Build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -1203,14 +1203,14 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 250,
+      "weight": 220,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 250,
+      "weight": 240,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
@@ -1224,8 +1224,8 @@ export const PROGRAM = {
       "rest": 180
      }
     ],
-    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard. Breathe out on the push.",
+    "why": "Ramp set by the owner on 2 Jan 2027: 220, 240, 250 (last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6). Build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {
@@ -1469,22 +1469,22 @@ export const PROGRAM = {
     "increment": 10,
     "sets": [
      {
-      "weight": 250,
+      "weight": 220,
       "repMin": 6,
       "repMax": 10,
       "rir": 3,
       "rest": 180
      },
      {
-      "weight": 250,
+      "weight": 240,
       "repMin": 6,
       "repMax": 10,
       "rir": 2,
       "rest": 180
      }
     ],
-    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard.",
-    "why": "Last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6. Start at 250 on all sets and build to 10 reps on every set before adding load. Loads differ between gyms.",
+    "cue": "Controlled descent; back and hips against pad. Do not lock knees hard. Breathe out on the push.",
+    "why": "Ramp set by the owner on 2 Jan 2027: 220, 240, 250 (last logged 4 Dec: 220 × 8, 250 × 7, 250 × 6). Build to 10 reps on every set before adding load. Loads differ between gyms.",
     "groups": "quads"
    },
    {

@@ -103,3 +103,10 @@ test('low-energy days move every set to at least 2 reps short',()=>{const e={id:
  const r=recommend(e,h,{before:'2026-12-01',readiness:{energy:4}});assert.equal(r.action,'lighter');assert.ok(r.sets.every(s=>s.rir>=2))});
 
 test('Thursday leg press ramps 220, 240, 250 with a 160 x 6 warm-up',()=>{const e=PROGRAM.legs.exercises.find(x=>x.id==='leg-press');assert.deepEqual(e.sets.map(s=>s.weight),[220,240,250]);assert.deepEqual(warmupSets(e.sets[0].weight,e.increment,'leg-press'),[{weight:160,reps:6}])});
+
+import {migrateState} from '../lib/storage.js';
+test('a stale 2-set leg press override is reset to the plan once and logged',()=>{
+ const base={version:1,history:[],measurements:[],profile:{},changeLog:[],programOverrides:{'legs:leg-press':2,'pull:spider-db':3}};
+ const m=migrateState(base);assert.equal(m.programOverrides['legs:leg-press'],undefined);assert.equal(m.programOverrides['pull:spider-db'],3);assert.equal(m.changeLog.at(-1).source,'migration');assert.equal(m.changeLog.at(-1).newCount,3);
+ const again=migrateState({...m,programOverrides:{...m.programOverrides,'legs:leg-press':2}});assert.equal(again.programOverrides['legs:leg-press'],2,'a later deliberate edit is respected');
+ const other=migrateState({...base,programOverrides:{'legs:leg-press':1}});assert.equal(other.programOverrides['legs:leg-press'],1)});

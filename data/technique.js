@@ -215,6 +215,11 @@ export const TECHNIQUE = {
     video: 'leg press calf raise proper form'
   }
 };
+
+// Saturday's lighter leg exercises use the same guide as Thursday's (own history, same technique).
+TECHNIQUE['leg-press-b'] = TECHNIQUE['leg-press'];
+TECHNIQUE['lying-curl-b'] = TECHNIQUE['lying-curl'];
+
 export const youtubeSearch = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 export const isSafeVideoUrl = (u) => { try { const x = new URL(String(u)); return x.protocol === 'https:'; } catch { return false; } };
 // Accepts youtube.com/watch?v=, youtu.be/, /shorts/, /embed/, /live/ links; returns the 11-char id or null.

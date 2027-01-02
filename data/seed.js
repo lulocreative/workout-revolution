@@ -782,8 +782,8 @@ export const PROGRAM = {
  },
  "focus": {
   "label": "Chest + Arms",
-  "short": "Second stimulus for chest, shoulders, arms, forearms",
-  "duration": "45–55 min",
+  "short": "Second stimulus for chest, shoulders, arms, forearms, plus a light second legs hit",
+  "duration": "60–70 min",
   "accent": "SATURDAY · SECOND STIMULUS",
   "exercises": [
    {
@@ -931,6 +931,63 @@ export const PROGRAM = {
     "cue": "Elbows stable, slow lowering.",
     "why": "Forearm specialization.",
     "groups": "forearms"
+   },
+   {
+    "id": "leg-press-b",
+    "name": "45° leg press · Saturday (lighter)",
+    "machineId": "sled-45",
+    "machine": "45° sled · total loaded plates",
+    "unit": "total sled",
+    "increment": 10,
+    "sets": [
+     {
+      "weight": 210,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 120
+     },
+     {
+      "weight": 210,
+      "repMin": 8,
+      "repMax": 10,
+      "rir": 2,
+      "rest": 120
+     }
+    ],
+    "cue": "Controlled descent; back and hips against pad. Breathe out on the push. Easy effort: about 85% of Thursday.",
+    "why": "Added 2 Jan 2027 so legs are trained twice a week. Separate history from Thursday so the two days do not pull each other's weight. Provisional start.",
+    "groups": "quads",
+    "breathCue": "Breathe out on the push, never hold your breath",
+    "provisional": true
+   },
+   {
+    "id": "lying-curl-b",
+    "name": "Lying leg curl · Saturday (lighter)",
+    "machineId": "lying-curl",
+    "machine": "Lying hamstring curl machine · NOT seated",
+    "unit": "stack total",
+    "increment": 5,
+    "sets": [
+     {
+      "weight": 40,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     },
+     {
+      "weight": 40,
+      "repMin": 10,
+      "repMax": 12,
+      "rir": 2,
+      "rest": 90
+     }
+    ],
+    "cue": "Hips stay down; control lowering. Easy effort.",
+    "why": "Added 2 Jan 2027, lighter second leg day. Separate history from Thursday. Provisional start.",
+    "groups": "hamstrings",
+    "provisional": true
    }
   ]
  },

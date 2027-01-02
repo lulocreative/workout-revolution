@@ -101,3 +101,5 @@ test('a planned to-failure last set (RIR 0) still allows adding load, an unplann
 test('low-energy days move every set to at least 2 reps short',()=>{const e={id:'t',machineId:'m',increment:2,sets:[{weight:10,repMin:10,repMax:12,rir:1,rest:90},{weight:10,repMin:10,repMax:12,rir:0,rest:90}]};
  const h=[{date:'2026-11-01',source:'recorded',exercises:[{exerciseId:'t',machineId:'m',plannedSets:2,sets:[{weight:10,reps:10,rir:1},{weight:10,reps:9,rir:0}]}]}];
  const r=recommend(e,h,{before:'2026-12-01',readiness:{energy:4}});assert.equal(r.action,'lighter');assert.ok(r.sets.every(s=>s.rir>=2))});
+
+test('Thursday leg press ramps 220, 240, 250 with a 160 x 6 warm-up',()=>{const e=PROGRAM.legs.exercises.find(x=>x.id==='leg-press');assert.deepEqual(e.sets.map(s=>s.weight),[220,240,250]);assert.deepEqual(warmupSets(e.sets[0].weight,e.increment,'leg-press'),[{weight:160,reps:6}])});
